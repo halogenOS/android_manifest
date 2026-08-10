@@ -7,7 +7,13 @@
     pushurl="git@git.halogenos.org:halogenOS"
     revision="refs/heads/XOS-17.0"
   />
+  <remote
+    name="XOS-gh"
+    fetch="https://github.com/halogenOS"
+    pushurl="git@github.com:halogenOS"
+  />
 
+  <project path="docs/wiki" name="android_manifest.wiki" remote="XOS-gh" revision="refs/heads/master" />
   <project path="external/xos" name="android_external_xos" remote="XOS">
     <linkfile src="devshell/toplevel.envrc" dest=".envrc" />
   </project>
