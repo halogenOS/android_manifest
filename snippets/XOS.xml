@@ -25,6 +25,7 @@
     <linkfile src="root.bp" dest="Android.bp" />
     <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
   </project>
+  <project path="device/generic/goldfish" name="android_device_generic_goldfish" remote="XOS" merge-aosp="true" />
   <project path="docs/wiki" name="android_manifest.wiki" remote="XOS-gh" revision="refs/heads/master" />
   <project path="external/xos" name="android_external_xos" remote="XOS">
     <linkfile src="devshell/toplevel.envrc" dest=".envrc" />
