@@ -30,6 +30,7 @@
     <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
   </project>
   <project path="development" name="android_development" remote="XOS" merge-aosp="true" />
+  <project path="device/custom/sepolicy" name="android_device_custom_sepolicy" remote="XOS" />
   <project path="device/generic/custom" name="android_device_generic_custom" remote="XOS" />
   <project path="device/generic/goldfish" name="android_device_generic_goldfish" remote="XOS" merge-aosp="true" />
   <project path="device/lineage/sepolicy" name="android_device_lineage_sepolicy" remote="XOS" upstream="https://github.com/LineageOS/android_device_lineage_sepolicy#lineage-24.0" />
