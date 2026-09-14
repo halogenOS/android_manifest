@@ -14,7 +14,9 @@ The code must stay **neutral and reusable**. Exceptions:
 
 **MANIFEST COMMIT MESSAGES.** When adding repos to the manifest:
 - Use format: `Track <repo>` (e.g., `Track system/sepolicy`)
-- Keep it short and simple
+- Keep it short and simple, do not add a commit body for tracking repositories
+
+Do not create global worktrees with the entire AOSP source inside of it. You may create selective worktrees, either for the corresponding repository, or globally, but only with the repos needed for the change.
 
 **COPYRIGHT HEADERS.** Use the current year in copyright headers added or updated by you (e.g., `Copyright (C) 2026 The halogenOS Project`). If there's already a year, extend it (like 2024-2026).
 
