@@ -48,5 +48,6 @@
   <project path="packages/resources/lineage" name="android_packages_resources_lineage" remote="XOS" />
   <project path="platform_testing" name="android_platform_testing" remote="XOS" merge-aosp="true" />
   <project path="product/custom" name="android_product_custom" remote="XOS" />
+  <project path="system/core" name="android_system_core" remote="XOS" merge-aosp="true" />
 
 </manifest>
