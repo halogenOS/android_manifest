@@ -14,13 +14,29 @@ The code must stay **neutral and reusable**. Exceptions:
 
 **MANIFEST COMMIT MESSAGES.** When adding repos to the manifest:
 - Use format: `Track <repo>` (e.g., `Track system/sepolicy`)
-- Keep it short and simple, do not add a commit body for tracking repositories
+- Keep it short and simple, do not add a commit body for tracking repositories. The `Category: manifest` trailer (see below) is the only line under the subject
 
 Do not create global worktrees with the entire AOSP source inside of it. You may create selective worktrees, either for the corresponding repository, or globally, but only with the repos needed for the change.
 
 **COPYRIGHT HEADERS.** Use the current year in copyright headers added or updated by you (e.g., `Copyright (C) 2026 The halogenOS Project`). If there's already a year, extend it (like 2024-2026).
 
 **NO `Change-Id:` LINES IN COMMIT MESSAGES.** There is no Gerrit workflow on this project. Do not add `Change-Id:` trailers when authoring or amending commits. If there is already one, keep it.
+
+**`Category:` TRAILER ON EVERY COMMIT, ABSOLUTELY MANDATORY.** From XOS-17.0 on, every commit ends with a `Category: <name>` trailer that names the scratchpad category it belongs to. This holds for every repository and every kind of commit: your own commits, cherry-picks and reworked commits alike. A commit without the trailer is a defect. Fix it before anything else happens with the commit, and never leave it for later.
+- The trailer replaces the empty `category: <name>` / `category end: <name>` marker commits of earlier releases. Never create marker commits. The next release's scratchpad files each commit into its category by this trailer, so commits can be pushed right away, with no later rebase to sort them into categories.
+- The name is the category of the scratchpad board row the commit carries out, spelled exactly as on the board (for example `Category: core` or `Category: product-split`). Every commit of the manifest repository uses `Category: manifest`. If no row or category fits the commit, ask the user for the category before committing. Never invent one.
+- The trailer goes in the last paragraph of the message, together with the other trailers (`Test:`, `Signed-off-by:`, an existing `Change-Id:`). Let git place it. `--no-verify` skips the Gerrit `commit-msg` hook that repo installs in every project, which would otherwise add a `Change-Id:` line (see the rule above):
+  ```bash
+  # Own commit
+  git commit --no-verify --trailer "Category: <name>"
+  # Cherry-pick: pick with sign-off, then add the trailer
+  git cherry-pick -s <commit>
+  git commit --amend --no-verify --no-edit --trailer "Category: <name>"
+  ```
+- Check every commit before handing work over. Each line of this command must show a category:
+  ```bash
+  git log --format='%h %s | %(trailers:key=Category,valueonly)' <remote>/<branch>..HEAD
+  ```
 
 **SCRATCH FILES.** Keep temporary files (logs, research notes, plans) in a `.cache` directory at the top of the source tree (the tree root is not a git repo, so nothing picks it up). Do not put a `.cache` directory inside repos that contain `Android.bp` files - for those, fall back to `/tmp`.
 
