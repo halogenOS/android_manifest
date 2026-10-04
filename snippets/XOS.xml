@@ -55,5 +55,6 @@
   <project path="prebuilts/tools-lineage" name="android_prebuilts_tools-lineage" remote="XOS" upstream="https://github.com/LineageOS/android_prebuilts_tools-lineage#lineage-24.0" clone-depth="1" />
   <project path="product/custom" name="android_product_custom" remote="XOS" />
   <project path="system/core" name="android_system_core" remote="XOS" merge-aosp="true" />
+  <project path="system/update_engine" name="android_system_update_engine" remote="XOS" merge-aosp="true" />
 
 </manifest>

@@ -21,5 +21,6 @@
   <remove-project path="frameworks/base" name="platform/frameworks/base" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
   <remove-project path="platform_testing" name="platform/platform_testing" groups="pdk-fs,pdk-cw-fs,cts,sysui-studio" />
   <remove-project path="system/core" name="platform/system/core" groups="pdk" />
+  <remove-project path="system/update_engine" name="platform/system/update_engine" groups="pdk" />
 
 </manifest>
