@@ -16,22 +16,39 @@ The code must stay **neutral and reusable**. Exceptions:
 - Use format: `Track <repo>` (e.g., `Track system/sepolicy`)
 - Keep it short and simple, do not add a commit body for tracking repositories. The `Category: manifest` trailer (see below) is the only line under the subject
 
-Do not create global worktrees with the entire AOSP source inside of it. You may create selective worktrees, either for the corresponding repository, or globally, but only with the repos needed for the change.
+**ROM EXECUTION.** The following procedure takes precedence over conflicting tool-specific procedures:
+- Perform ordinary source reading, commit analysis and cherry-picking inline. Routine picks do not need a workflow.
+- Use an implementation, review and verification process for feature development and substantial implementation work. Stage-specific workflow restrictions do not apply to inline work or manual cherry-picks.
+- Run ROM implementation workflows directly in the source tree's existing checkouts. Do not create worktrees or worktree-like repo structures for ROM sources.
+- Work serially in the ROM tree. Do not overlap implementation runs or run one alongside a build.
+- Separate tool projects under `.cache`, including the review board and scratchpad, use implementation workflows and worktrees inside their own project directories.
+
+**CHERRY-PICK SCOPE.** Import the selected change without expanding it into separate implementation work.
+- Limit local edits to integration requirements: resolve conflicts, supply required parameters, update incompatible call signatures, or add required imports and declarations.
+- Successful patch application does not authorize behavior changes, refactoring, comment edits, cleanup, or additional features.
+- Adding tests to an imported change requires explicit approval. Do not create test cases or test files as part of a routine pick.
+- Report defects and proposed improvements separately. Do not implement them, rewrite the imported change, or fold additional work into its commit without approval.
+
+**CUSTOM CONFIGURATION RESOURCES.** Put all added configuration resource declarations in `custom_config.xml` in the relevant resource directory. Do not extend the stock `config.xml`. When a cherry-pick adds configuration resources to a stock or upstream-specific configuration file, place those declarations in `custom_config.xml`, preserving their names, values and accompanying upstream comments. Keep unrelated existing resources unchanged.
+
+**TEST TRAILERS.** A `Test:` trailer records testing of the change's behavior or functionality. Whitespace checks, clean working trees, diff checks and commit hygiene are not tests and must not appear as test results. When no behavioral or functional test was performed, use `Test: none`. Preserve genuine upstream test records when importing commits without presenting them as locally executed tests.
+
+**PUBLISHED HISTORY.** Never force-push or rewrite a published branch in place. If already-pushed commits must change, advance the branch version: `XOS-17.0` → `XOS-17.0.1` → `XOS-17.0.2` and so on. Ask for explicit permission before advancing the branch or beginning the required reticulation. Verify whether the affected commits are pushed before changing their history. Permission to edit or cherry-pick does not authorize branch advancement or reticulation.
 
 **COPYRIGHT HEADERS.** Use the current year in copyright headers added or updated by you (e.g., `Copyright (C) 2026 The halogenOS Project`). If there's already a year, extend it (like 2024-2026).
 
-**NO `Change-Id:` LINES IN COMMIT MESSAGES.** There is no Gerrit workflow on this project. Do not add `Change-Id:` trailers when authoring or amending commits. If there is already one, keep it.
+**NO NEW `Change-Id:` LINES IN COMMIT MESSAGES.** There is no Gerrit workflow on this project. Do not add `Change-Id:` trailers when authoring or amending commits. If there is already one, keep it. Remove repo-installed Gerrit `commit-msg` hooks and their stock installation template. Check for their return after a repo upgrade. Preserve unrelated hooks and signing. Do not use `--no-verify` to suppress Change-Id generation.
 
 **`Category:` TRAILER ON EVERY COMMIT, ABSOLUTELY MANDATORY.** From XOS-17.0 on, every commit ends with a `Category: <name>` trailer that names the scratchpad category it belongs to. This holds for every repository and every kind of commit: your own commits, cherry-picks and reworked commits alike. A commit without the trailer is a defect. Fix it before anything else happens with the commit, and never leave it for later.
 - The trailer replaces the empty `category: <name>` / `category end: <name>` marker commits of earlier releases. Never create marker commits. The next release's scratchpad files each commit into its category by this trailer, so commits can be pushed right away, with no later rebase to sort them into categories.
 - The name is the category of the scratchpad board row the commit carries out, spelled exactly as on the board (for example `Category: core` or `Category: product-split`). Every commit of the manifest repository uses `Category: manifest`. If no row or category fits the commit, ask the user for the category before committing. Never invent one.
-- The trailer goes in the last paragraph of the message, together with the other trailers (`Test:`, `Signed-off-by:`, an existing `Change-Id:`). Let git place it. `--no-verify` skips the Gerrit `commit-msg` hook that repo installs in every project, which would otherwise add a `Change-Id:` line (see the rule above):
+- The trailer goes in the last paragraph of the message, together with the other trailers (`Test:`, `Signed-off-by:`, an existing `Change-Id:`). Let git place it. Commit with normal hooks and signing after removing any Gerrit `commit-msg` hook:
   ```bash
   # Own commit
-  git commit --no-verify --trailer "Category: <name>"
+  git commit --trailer "Category: <name>"
   # Cherry-pick: pick with sign-off, then add the trailer
   git cherry-pick -s <commit>
-  git commit --amend --no-verify --no-edit --trailer "Category: <name>"
+  git commit --amend --no-edit --trailer "Category: <name>"
   ```
 - Check every commit before handing work over. Each line of this command must show a category:
   ```bash
