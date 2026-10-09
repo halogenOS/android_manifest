@@ -37,17 +37,19 @@ The code must stay **neutral and reusable**. Exceptions:
 
 **COPYRIGHT HEADERS.** Use the current year in copyright headers added or updated by you (e.g., `Copyright (C) 2026 The halogenOS Project`). If there's already a year, extend it (like 2024-2026).
 
+**NO `Signed-off-by:` LINES IN COMMIT MESSAGES.** Commits carry no sign-off: own commits, reworked commits and cherry-picks alike. Pick with plain `git cherry-pick` and apply patches with `git am` without `--signoff`. A sign-off the original commit already carries stays.
+
 **NO NEW `Change-Id:` LINES IN COMMIT MESSAGES.** There is no Gerrit workflow on this project. Do not add `Change-Id:` trailers when authoring or amending commits. If there is already one, keep it. Remove repo-installed Gerrit `commit-msg` hooks and their stock installation template. Check for their return after a repo upgrade. Preserve unrelated hooks and signing. Do not use `--no-verify` to suppress Change-Id generation.
 
 **`Category:` TRAILER ON EVERY COMMIT, ABSOLUTELY MANDATORY.** From XOS-17.0 on, every commit ends with a `Category: <name>` trailer that names the scratchpad category it belongs to. This holds for every repository and every kind of commit: your own commits, cherry-picks and reworked commits alike. A commit without the trailer is a defect. Fix it before anything else happens with the commit, and never leave it for later.
 - The trailer replaces the empty `category: <name>` / `category end: <name>` marker commits of earlier releases. Never create marker commits. The next release's scratchpad files each commit into its category by this trailer, so commits can be pushed right away, with no later rebase to sort them into categories.
 - The name is the category of the scratchpad board row the commit carries out, spelled exactly as on the board (for example `Category: core` or `Category: product-split`). Every commit of the manifest repository uses `Category: manifest`. If no row or category fits the commit, ask the user for the category before committing. Never invent one.
-- The trailer goes in the last paragraph of the message, together with the other trailers (`Test:`, `Signed-off-by:`, an existing `Change-Id:`). Let git place it. Commit with normal hooks and signing after removing any Gerrit `commit-msg` hook:
+- The trailer goes in the last paragraph of the message, together with the other trailers (`Test:`, an existing `Change-Id:` or `Signed-off-by:`). Let git place it. Commit with normal hooks and signing after removing any Gerrit `commit-msg` hook:
   ```bash
   # Own commit
   git commit --trailer "Category: <name>"
-  # Cherry-pick: pick with sign-off, then add the trailer
-  git cherry-pick -s <commit>
+  # Cherry-pick: pick without a sign-off, then add the trailer
+  git cherry-pick <commit>
   git commit --amend --no-edit --trailer "Category: <name>"
   ```
 - Check every commit before handing work over. Each line of this command must show a category:
