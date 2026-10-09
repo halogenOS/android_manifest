@@ -35,7 +35,7 @@ The code must stay **neutral and reusable**. Exceptions:
 
 **PUBLISHED HISTORY.** Never force-push or rewrite a published branch in place. If already-pushed commits must change, advance the branch version: `XOS-17.0` → `XOS-17.0.1` → `XOS-17.0.2` and so on. Ask for explicit permission before advancing the branch or beginning the required reticulation. Verify whether the affected commits are pushed before changing their history. Permission to edit or cherry-pick does not authorize branch advancement or reticulation.
 
-**COPYRIGHT HEADERS.** Use the current year in copyright headers added or updated by you (e.g., `Copyright (C) 2026 The halogenOS Project`). If there's already a year, extend it (like 2024-2026).
+**COPYRIGHT HEADERS.** Use the current year in copyright headers added or updated by you (e.g., `Copyright (C) 2026 The halogenOS Project`). If there's already a year, extend it (like 2024-2026). A new file starts with `SPDX-FileCopyrightText: The halogenOS Project` on the line right before its `SPDX-License-Identifier`, in the file's comment syntax. Files that already exist keep their header as it is.
 
 **NO `Signed-off-by:` LINES IN COMMIT MESSAGES.** Commits carry no sign-off: own commits, reworked commits and cherry-picks alike. Pick with plain `git cherry-pick` and apply patches with `git am` without `--signoff`. A sign-off the original commit already carries stays.
 
