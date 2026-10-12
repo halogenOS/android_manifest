@@ -147,6 +147,7 @@
   <project path="hardware/qcom/sm7250/gps" name="android_hardware_qcom_sm7250_gps" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_sm7250_gps#lineage-24.0" />
   <project path="hardware/qcom/sm8150/display" name="android_hardware_qcom_sm8150_display" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_sm8150_display#lineage-24.0" />
   <project path="hardware/qcom/sm8150/gps" name="android_hardware_qcom_sm8150_gps" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_sm8150_gps#lineage-24.0" />
+  <project path="hardware/qcom/wlan" name="android_hardware_qcom_wlan" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_hardware_qcom_wlan#lineage-24.0" />
   <project path="manifest" name="android_manifest" remote="XOS" merge-aosp="true">
     <linkfile src="AGENTS.md" dest="AGENTS.md" />
     <linkfile src="CLAUDE.md" dest="CLAUDE.md" />
