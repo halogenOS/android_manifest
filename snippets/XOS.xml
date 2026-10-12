@@ -33,7 +33,16 @@
   <project path="device/custom/sepolicy" name="android_device_custom_sepolicy" remote="XOS" />
   <project path="device/generic/goldfish" name="android_device_generic_goldfish" remote="XOS" merge-aosp="true" />
   <project path="device/lineage/sepolicy" name="android_device_lineage_sepolicy" remote="XOS" upstream="https://github.com/LineageOS/android_device_lineage_sepolicy#lineage-24.0" />
+  <project path="device/qcom/sepolicy" name="android_device_qcom_sepolicy" remote="XOS" upstream="https://github.com/LineageOS/android_device_qcom_sepolicy#lineage-24.0" />
+  <project path="device/qcom/sepolicy-legacy-um" name="android_device_qcom_sepolicy-legacy-um" remote="XOS" upstream="https://github.com/LineageOS/android_device_qcom_sepolicy#lineage-24.0-legacy-um" />
+  <project path="device/qcom/sepolicy_vndr/legacy-um" name="android_device_qcom_sepolicy_vndr_legacy-um" remote="XOS" upstream="https://github.com/LineageOS/android_device_qcom_sepolicy_vndr#lineage-24.0-legacy-um" />
+  <project path="device/qcom/sepolicy_vndr/sm8450" name="android_device_qcom_sepolicy_vndr_sm8450" remote="XOS" upstream="https://github.com/LineageOS/android_device_qcom_sepolicy_vndr#lineage-24.0-caf-sm8450" />
+  <project path="device/qcom/sepolicy_vndr/sm8550" name="android_device_qcom_sepolicy_vndr_sm8550" remote="XOS" upstream="https://github.com/LineageOS/android_device_qcom_sepolicy_vndr#lineage-24.0-caf-sm8550" />
+  <project path="device/qcom/sepolicy_vndr/sm8650" name="android_device_qcom_sepolicy_vndr_sm8650" remote="XOS" upstream="https://github.com/LineageOS/android_device_qcom_sepolicy_vndr#lineage-24.0-caf-sm8650" />
+  <project path="device/qcom/sepolicy_vndr/sm8750" name="android_device_qcom_sepolicy_vndr_sm8750" remote="XOS" upstream="https://github.com/LineageOS/android_device_qcom_sepolicy_vndr#lineage-24.0-caf-sm8750" />
+  <project path="device/qcom/sepolicy_vndr/sm8850" name="android_device_qcom_sepolicy_vndr_sm8850" remote="XOS" upstream="https://github.com/LineageOS/android_device_qcom_sepolicy_vndr#lineage-24.0-caf-sm8850" />
   <project path="docs/wiki" name="android_manifest.wiki" remote="XOS-gh" revision="refs/heads/master" />
+  <project path="external/ant-wireless/hidl" name="android_external_ant-wireless_hidl" remote="XOS" upstream="https://github.com/LineageOS/android_external_ant-wireless_hidl#lineage-24.0" />
   <project path="external/chromium-webview/patches" name="android_external_chromium-webview_patches" remote="XOS" upstream="https://github.com/LineageOS/android_external_chromium-webview_patches#main">
     <linkfile src="os_pickup.bp" dest="external/chromium-webview/Android.bp" />
     <linkfile src="README" dest="external/chromium-webview/README" />
@@ -44,6 +53,7 @@
   <project path="external/dtc" name="android_external_dtc" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_external_dtc#lineage-24.0" />
   <project path="external/e2fsprogs" name="android_external_e2fsprogs" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_external_e2fsprogs#lineage-24.0" />
   <project path="external/gptfdisk" name="android_external_gptfdisk" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_external_gptfdisk#lineage-24.0" />
+  <project path="external/json-c" name="android_external_json-c" remote="XOS" upstream="https://github.com/LineageOS/android_external_json-c#lineage-24.0" />
   <project path="external/mksh" name="android_external_mksh" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_external_mksh#lineage-24.0" />
   <project path="external/xos" name="android_external_xos" remote="XOS">
     <linkfile src="devshell/toplevel.envrc" dest=".envrc" />
@@ -53,6 +63,90 @@
   <project path="hardware/custom/interfaces" name="android_hardware_custom_interfaces" remote="XOS" />
   <project path="hardware/google/pixel" name="android_hardware_google_pixel" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_google_pixel#lineage-24.0" />
   <project path="hardware/lineage/interfaces" name="android_hardware_lineage_interfaces" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_lineage_interfaces#lineage-24.0" />
+  <project path="hardware/qcom-caf/bootctrl" name="android_hardware_qcom-caf_bootctrl" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_bootctrl#lineage-24.0-caf" />
+  <project path="hardware/qcom-caf/common" name="android_hardware_qcom-caf_common" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom-caf_common#lineage-24.0">
+    <linkfile src="os_pickup_aosp.mk" dest="hardware/qcom/Android.mk" />
+    <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/msm8953/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sdm660/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8150/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8250/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8350/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450-6.6/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8550/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8650/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8750/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8850/Android.bp" />
+  </project>
+  <project path="hardware/qcom-caf/msm8953/audio" name="android_hardware_qcom-caf_msm8953_audio" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_audio#lineage-24.0-caf-msm8953" />
+  <project path="hardware/qcom-caf/msm8953/display" name="android_hardware_qcom-caf_msm8953_display" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_display#lineage-24.0-caf-msm8953" />
+  <project path="hardware/qcom-caf/msm8953/media" name="android_hardware_qcom-caf_msm8953_media" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_media#lineage-24.0-caf-msm8953" />
+  <project path="hardware/qcom-caf/sdm660/audio" name="android_hardware_qcom-caf_sdm660_audio" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_audio#lineage-24.0-caf-sdm660" />
+  <project path="hardware/qcom-caf/sdm660/display" name="android_hardware_qcom-caf_sdm660_display" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_display#lineage-24.0-caf-sdm660" />
+  <project path="hardware/qcom-caf/sdm660/media" name="android_hardware_qcom-caf_sdm660_media" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_media#lineage-24.0-caf-sdm660" />
+  <project path="hardware/qcom-caf/sm8150/audio" name="android_hardware_qcom-caf_sm8150_audio" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_audio#lineage-24.0-caf-sm8150" />
+  <project path="hardware/qcom-caf/sm8150/display" name="android_hardware_qcom-caf_sm8150_display" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_display#lineage-24.0-caf-sm8150" />
+  <project path="hardware/qcom-caf/sm8150/media" name="android_hardware_qcom-caf_sm8150_media" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_media#lineage-24.0-caf-sm8150" />
+  <project path="hardware/qcom-caf/sm8250/audio" name="android_hardware_qcom-caf_sm8250_audio" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_audio#lineage-24.0-caf-sm8250" />
+  <project path="hardware/qcom-caf/sm8250/display" name="android_hardware_qcom-caf_sm8250_display" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_display#lineage-24.0-caf-sm8250" />
+  <project path="hardware/qcom-caf/sm8250/media" name="android_hardware_qcom-caf_sm8250_media" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_media#lineage-24.0-caf-sm8250" />
+  <project path="hardware/qcom-caf/sm8350/audio" name="android_hardware_qcom-caf_sm8350_audio" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_audio#lineage-24.0-caf-sm8350" />
+  <project path="hardware/qcom-caf/sm8350/display" name="android_hardware_qcom-caf_sm8350_display" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_display#lineage-24.0-caf-sm8350" />
+  <project path="hardware/qcom-caf/sm8450-6.6/audio/agm" name="android_hardware_qcom-caf_sm8450-6.6_audio_agm" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_agm#lineage-24.0-caf-sm8450-6.6" />
+  <project path="hardware/qcom-caf/sm8450-6.6/audio/graphservices" name="android_hardware_qcom-caf_sm8450-6.6_audio_graphservices" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_audioreach-graphservices#lineage-24.0-caf-sm8450-6.6" />
+  <project path="hardware/qcom-caf/sm8450-6.6/audio/pal" name="android_hardware_qcom-caf_sm8450-6.6_audio_pal" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_arpal-lx#lineage-24.0-caf-sm8450-6.6" />
+  <project path="hardware/qcom-caf/sm8450-6.6/audio/primary-hal" name="android_hardware_qcom-caf_sm8450-6.6_audio_primary-hal" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_audio-ar#lineage-24.0-caf-sm8450-6.6" />
+  <project path="hardware/qcom-caf/sm8450-6.6/data-ipa-cfg-mgr" name="android_hardware_qcom-caf_sm8450-6.6_data-ipa-cfg-mgr" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_data-ipa-cfg-mgr#lineage-24.0-caf-sm8450-6.6" />
+  <project path="hardware/qcom-caf/sm8450-6.6/dataipa" name="android_hardware_qcom-caf_sm8450-6.6_dataipa" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_dataipa#lineage-24.0-caf-sm8450-6.6" />
+  <project path="hardware/qcom-caf/sm8450-6.6/display/core" name="android_hardware_qcom-caf_sm8450-6.6_display_core" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_display-core#lineage-24.0-caf-sm8450-6.6" />
+  <project path="hardware/qcom-caf/sm8450-6.6/display/hal" name="android_hardware_qcom-caf_sm8450-6.6_display_hal" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_display#lineage-24.0-caf-sm8450-6.6" />
+  <project path="hardware/qcom-caf/sm8450-6.6/display/intf" name="android_hardware_qcom-caf_sm8450-6.6_display_intf" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_display-intf#lineage-24.0-caf-sm8450-6.6" />
+  <project path="hardware/qcom-caf/sm8450/audio/agm" name="android_hardware_qcom-caf_sm8450_audio_agm" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_agm#lineage-24.0-caf-sm8450" />
+  <project path="hardware/qcom-caf/sm8450/audio/graphservices" name="android_hardware_qcom-caf_sm8450_audio_graphservices" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_audioreach-graphservices#lineage-24.0-caf-sm8450" />
+  <project path="hardware/qcom-caf/sm8450/audio/pal" name="android_hardware_qcom-caf_sm8450_audio_pal" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_arpal-lx#lineage-24.0-caf-sm8450" />
+  <project path="hardware/qcom-caf/sm8450/audio/primary-hal" name="android_hardware_qcom-caf_sm8450_audio_primary-hal" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_audio-ar#lineage-24.0-caf-sm8450" />
+  <project path="hardware/qcom-caf/sm8450/data-ipa-cfg-mgr" name="android_hardware_qcom-caf_sm8450_data-ipa-cfg-mgr" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_data-ipa-cfg-mgr#lineage-24.0-caf-sm8450" />
+  <project path="hardware/qcom-caf/sm8450/display" name="android_hardware_qcom-caf_sm8450_display" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_display#lineage-24.0-caf-sm8450" />
+  <project path="hardware/qcom-caf/sm8550/audio/agm" name="android_hardware_qcom-caf_sm8550_audio_agm" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_agm#lineage-24.0-caf-sm8550" />
+  <project path="hardware/qcom-caf/sm8550/audio/graphservices" name="android_hardware_qcom-caf_sm8550_audio_graphservices" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_audioreach-graphservices#lineage-24.0-caf-sm8550" />
+  <project path="hardware/qcom-caf/sm8550/audio/pal" name="android_hardware_qcom-caf_sm8550_audio_pal" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_arpal-lx#lineage-24.0-caf-sm8550" />
+  <project path="hardware/qcom-caf/sm8550/audio/primary-hal" name="android_hardware_qcom-caf_sm8550_audio_primary-hal" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_audio-ar#lineage-24.0-caf-sm8550" />
+  <project path="hardware/qcom-caf/sm8550/data-ipa-cfg-mgr" name="android_hardware_qcom-caf_sm8550_data-ipa-cfg-mgr" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_data-ipa-cfg-mgr#lineage-24.0-caf-sm8550" />
+  <project path="hardware/qcom-caf/sm8550/dataipa" name="android_hardware_qcom-caf_sm8550_dataipa" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_dataipa#lineage-24.0-caf-sm8550" />
+  <project path="hardware/qcom-caf/sm8550/display" name="android_hardware_qcom-caf_sm8550_display" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_display#lineage-24.0-caf-sm8550" />
+  <project path="hardware/qcom-caf/sm8650/audio/agm" name="android_hardware_qcom-caf_sm8650_audio_agm" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_agm#lineage-24.0-caf-sm8650" />
+  <project path="hardware/qcom-caf/sm8650/audio/graphservices" name="android_hardware_qcom-caf_sm8650_audio_graphservices" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_audioreach-graphservices#lineage-24.0-caf-sm8650" />
+  <project path="hardware/qcom-caf/sm8650/audio/pal" name="android_hardware_qcom-caf_sm8650_audio_pal" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_arpal-lx#lineage-24.0-caf-sm8650" />
+  <project path="hardware/qcom-caf/sm8650/audio/primary-hal" name="android_hardware_qcom-caf_sm8650_audio_primary-hal" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_audio-ar#lineage-24.0-caf-sm8650" />
+  <project path="hardware/qcom-caf/sm8650/data-ipa-cfg-mgr" name="android_hardware_qcom-caf_sm8650_data-ipa-cfg-mgr" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_data-ipa-cfg-mgr#lineage-24.0-caf-sm8650" />
+  <project path="hardware/qcom-caf/sm8650/dataipa" name="android_hardware_qcom-caf_sm8650_dataipa" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_dataipa#lineage-24.0-caf-sm8650" />
+  <project path="hardware/qcom-caf/sm8650/display" name="android_hardware_qcom-caf_sm8650_display" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_display#lineage-24.0-caf-sm8650" />
+  <project path="hardware/qcom-caf/sm8750/audio/agm" name="android_hardware_qcom-caf_sm8750_audio_agm" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_agm#lineage-24.0-caf-sm8750" />
+  <project path="hardware/qcom-caf/sm8750/audio/graphservices" name="android_hardware_qcom-caf_sm8750_audio_graphservices" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_audioreach-graphservices#lineage-24.0-caf-sm8750" />
+  <project path="hardware/qcom-caf/sm8750/audio/pal" name="android_hardware_qcom-caf_sm8750_audio_pal" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_arpal-lx#lineage-24.0-caf-sm8750" />
+  <project path="hardware/qcom-caf/sm8750/audio/primary-hal" name="android_hardware_qcom-caf_sm8750_audio_primary-hal" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_audio-ar#lineage-24.0-caf-sm8750" />
+  <project path="hardware/qcom-caf/sm8750/data-ipa-cfg-mgr" name="android_hardware_qcom-caf_sm8750_data-ipa-cfg-mgr" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_data-ipa-cfg-mgr#lineage-24.0-caf-sm8750" />
+  <project path="hardware/qcom-caf/sm8750/dataipa" name="android_hardware_qcom-caf_sm8750_dataipa" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_dataipa#lineage-24.0-caf-sm8750" />
+  <project path="hardware/qcom-caf/sm8750/display/core" name="android_hardware_qcom-caf_sm8750_display_core" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_display-core#lineage-24.0-caf-sm8750" />
+  <project path="hardware/qcom-caf/sm8750/display/hal" name="android_hardware_qcom-caf_sm8750_display_hal" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_display#lineage-24.0-caf-sm8750" />
+  <project path="hardware/qcom-caf/sm8750/display/intf" name="android_hardware_qcom-caf_sm8750_display_intf" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_display-intf#lineage-24.0-caf-sm8750" />
+  <project path="hardware/qcom-caf/sm8850/audio/agm" name="android_hardware_qcom-caf_sm8850_audio_agm" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_agm#lineage-24.0-caf-sm8850" />
+  <project path="hardware/qcom-caf/sm8850/audio/graphservices" name="android_hardware_qcom-caf_sm8850_audio_graphservices" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_audioreach-graphservices#lineage-24.0-caf-sm8850" />
+  <project path="hardware/qcom-caf/sm8850/audio/pal" name="android_hardware_qcom-caf_sm8850_audio_pal" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_arpal-lx#lineage-24.0-caf-sm8850" />
+  <project path="hardware/qcom-caf/sm8850/audio/primary-hal" name="android_hardware_qcom-caf_sm8850_audio_primary-hal" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_audio-ar#lineage-24.0-caf-sm8850" />
+  <project path="hardware/qcom-caf/sm8850/data-ipa-cfg-mgr" name="android_hardware_qcom-caf_sm8850_data-ipa-cfg-mgr" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_data-ipa-cfg-mgr#lineage-24.0-caf-sm8850" />
+  <project path="hardware/qcom-caf/sm8850/dataipa" name="android_hardware_qcom-caf_sm8850_dataipa" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_dataipa#lineage-24.0-caf-sm8850" />
+  <project path="hardware/qcom-caf/sm8850/display/core" name="android_hardware_qcom-caf_sm8850_display_core" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_display-core#lineage-24.0-caf-sm8850" />
+  <project path="hardware/qcom-caf/sm8850/display/hal" name="android_hardware_qcom-caf_sm8850_display_hal" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_display#lineage-24.0-caf-sm8850" />
+  <project path="hardware/qcom-caf/sm8850/display/intf" name="android_hardware_qcom-caf_sm8850_display_intf" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_display-intf#lineage-24.0-caf-sm8850" />
+  <project path="hardware/qcom-caf/thermal" name="android_hardware_qcom-caf_thermal" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_thermal#lineage-24.0" />
+  <project path="hardware/qcom-caf/thermal-legacy-um" name="android_hardware_qcom-caf_thermal-legacy-um" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_thermal#lineage-24.0-legacy-um" />
+  <project path="hardware/qcom-caf/wlan" name="android_hardware_qcom-caf_wlan" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_wlan#lineage-24.0-caf" />
+  <project path="hardware/qcom/sm7250/display" name="android_hardware_qcom_sm7250_display" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_sm7250_display#lineage-24.0" />
+  <project path="hardware/qcom/sm7250/gps" name="android_hardware_qcom_sm7250_gps" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_sm7250_gps#lineage-24.0" />
+  <project path="hardware/qcom/sm8150/display" name="android_hardware_qcom_sm8150_display" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_sm8150_display#lineage-24.0" />
+  <project path="hardware/qcom/sm8150/gps" name="android_hardware_qcom_sm8150_gps" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_sm8150_gps#lineage-24.0" />
   <project path="manifest" name="android_manifest" remote="XOS" merge-aosp="true">
     <linkfile src="AGENTS.md" dest="AGENTS.md" />
     <linkfile src="CLAUDE.md" dest="CLAUDE.md" />
@@ -70,5 +164,29 @@
   <project path="product/custom" name="android_product_custom" remote="XOS" />
   <project path="system/core" name="android_system_core" remote="XOS" merge-aosp="true" />
   <project path="system/update_engine" name="android_system_update_engine" remote="XOS" merge-aosp="true" />
+  <project path="vendor/codeaurora/telephony" name="android_vendor_codeaurora_telephony" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_codeaurora_telephony#lineage-24.0" />
+  <project path="vendor/qcom/opensource/audio-hal/st-hal" name="android_vendor_qcom_opensource_audio-hal_st-hal" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_audio-hal_st-hal#lineage-24.0" />
+  <project path="vendor/qcom/opensource/audio-hal/st-hal-ar" name="android_vendor_qcom_opensource_audio-hal_st-hal-ar" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_audio-hal_st-hal-ar#lineage-24.0" />
+  <project path="vendor/qcom/opensource/audio-hal/st-hal-ar-legacy" name="android_vendor_qcom_opensource_audio-hal_st-hal-ar-legacy" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_audio-hal_st-hal-ar#lineage-24.0-legacy" />
+  <project path="vendor/qcom/opensource/commonsys-intf/audio" name="android_vendor_qcom_opensource_commonsys-intf_audio" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_audio-commonsys-intf#lineage-24.0" />
+  <project path="vendor/qcom/opensource/commonsys-intf/display" name="android_vendor_qcom_opensource_commonsys-intf_display" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_display-commonsys-intf#lineage-24.0" />
+  <project path="vendor/qcom/opensource/commonsys/audio" name="android_vendor_qcom_opensource_commonsys_audio" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_audio#lineage-24.0" />
+  <project path="vendor/qcom/opensource/commonsys/display" name="android_vendor_qcom_opensource_commonsys_display" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_display-commonsys#lineage-24.0" />
+  <project path="vendor/qcom/opensource/commonsys/fm" name="android_vendor_qcom_opensource_commonsys_fm" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_fm-commonsys#lineage-24.0" />
+  <project path="vendor/qcom/opensource/commonsys/wfd" name="android_vendor_qcom_opensource_commonsys_wfd" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_wfd-commonsys#lineage-24.0" />
+  <project path="vendor/qcom/opensource/core-utils-sys" name="android_vendor_qcom_opensource_core-utils-sys" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_core-utils-sys#lineage-24.0" />
+  <project path="vendor/qcom/opensource/core-utils-vendor" name="android_vendor_qcom_opensource_core-utils-vendor" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_core-utils-vendor#lineage-24.0" />
+  <project path="vendor/qcom/opensource/data-ipa-cfg-mgr-legacy-um" name="android_vendor_qcom_opensource_data-ipa-cfg-mgr-legacy-um" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_data-ipa-cfg-mgr#lineage-24.0-legacy-um" />
+  <project path="vendor/qcom/opensource/dataservices" name="android_vendor_qcom_opensource_dataservices" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_dataservices#lineage-24.0" />
+  <project path="vendor/qcom/opensource/display" name="android_vendor_qcom_opensource_display" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_display#lineage-24.0" />
+  <project path="vendor/qcom/opensource/healthd-ext" name="android_vendor_qcom_opensource_healthd-ext" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_healthd-ext#lineage-24.0" />
+  <project path="vendor/qcom/opensource/interfaces" name="android_vendor_qcom_opensource_interfaces" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_interfaces#lineage-24.0" />
+  <project path="vendor/qcom/opensource/libfmjni" name="android_vendor_qcom_opensource_libfmjni" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_libfmjni#lineage-24.0" />
+  <project path="vendor/qcom/opensource/libqspa" name="android_vendor_qcom_opensource_libqspa" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_libqspa#lineage-24.0" />
+  <project path="vendor/qcom/opensource/libvmmem" name="android_vendor_qcom_opensource_libvmmem" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_libvmmem#lineage-24.0" />
+  <project path="vendor/qcom/opensource/power" name="android_vendor_qcom_opensource_power" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_power#lineage-24.0" />
+  <project path="vendor/qcom/opensource/thermal-engine" name="android_vendor_qcom_opensource_thermal-engine" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_thermal-engine#lineage-24.0" />
+  <project path="vendor/qcom/opensource/usb" name="android_vendor_qcom_opensource_usb" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_usb#lineage-24.0" />
+  <project path="vendor/qcom/opensource/vibrator" name="android_vendor_qcom_opensource_vibrator" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_vibrator#lineage-24.0" />
 
 </manifest>
