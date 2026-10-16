@@ -154,11 +154,13 @@
     <linkfile src="CLAUDE.md" dest="CLAUDE.md" />
   </project>
   <project path="packages/apps/Camelot" name="android_packages_apps_Camelot" remote="XOS" upstream="https://github.com/LineageOS/android_packages_apps_Camelot#lineage-24.0" />
+  <project path="packages/apps/ClockStyles" name="android_packages_apps_ClockStyles" remote="XOS" />
   <project path="packages/apps/Etar" name="android_packages_apps_Etar" remote="XOS" upstream="https://github.com/LineageOS/android_packages_apps_Etar#lineage-23.2" />
   <project path="packages/apps/ExactCalculator" name="android_packages_apps_ExactCalculator" remote="XOS" upstream="https://github.com/LineageOS/android_packages_apps_ExactCalculator#lineage-24.0" />
   <project path="packages/apps/Jelly" name="android_packages_apps_Jelly" remote="XOS" upstream="https://github.com/LineageOS/android_packages_apps_Jelly#lineage-24.0" />
   <project path="packages/apps/Seedvault" name="android_packages_apps_Seedvault" remote="XOS" upstream="https://github.com/GrapheneOS/platform_packages_apps_Seedvault#17" />
   <project path="packages/apps/Settings" name="android_packages_apps_Settings" remote="XOS" merge-aosp="true" />
+  <project path="packages/apps/Wallpapers" name="android_packages_apps_Wallpapers" remote="XOS" />
   <project path="packages/resources/custom" name="android_packages_resources_custom" remote="XOS" />
   <project path="packages/resources/devicesettings" name="android_packages_resources_devicesettings" remote="XOS" upstream="https://github.com/LineageOS/android_packages_resources_devicesettings#lineage-24.0" />
   <project path="packages/resources/lineage" name="android_packages_resources_lineage" remote="XOS" />
