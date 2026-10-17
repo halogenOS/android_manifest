@@ -26,6 +26,7 @@
     <linkfile src="target" dest="build/target" />
     <linkfile src="tools" dest="build/tools" />
   </project>
+  <project path="build/siso" name="android_build_siso" remote="XOS" upstream="https://chromium.googlesource.com/build#tag#siso/v1.5.8" />
   <project path="build/soong" name="android_build_soong" remote="XOS" merge-aosp="true">
     <linkfile src="root.bp" dest="Android.bp" />
     <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
