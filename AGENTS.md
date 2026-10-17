@@ -361,19 +361,20 @@ To remove a project from AOSP, add it to `snippets/remove.xml`:
 
 **Using Nix (recommended for interactive use):**
 ```bash
-nix develop path:external/xos/devshell
+nix develop ./external/xos/devshell
 # Or with direnv:
 direnv allow
 aosp-env
 ```
 
-**Important:** Always use the `path:` prefix when working with local Nix flakes, otherwise Nix won't pick up local changes:
-```bash
-# Wrong - won't see local changes:
-nix eval .#packages.x86_64-linux.execShell --apply 'x: "ok"'
+**Flake references:** Use `./external/xos/devshell`. Nix reads it as a git flake of `external/xos`, which sees
+uncommitted edits of tracked files but not untracked files. A bare `external/xos/devshell` is taken for a flake
+registry name and fails. Use the `path:` prefix only where a test needs untracked files.
 
-# Correct - uses local changes:
-nix eval 'path:.#packages.x86_64-linux.execShell' --apply 'x: "ok"'
+The devshell builds siso from `build/siso` at the revision locked in `flake.lock`. To try local siso commits, pass the
+checkout in place of the locked revision:
+```bash
+nix build './external/xos/devshell#siso' --override-input siso-src "git+file://$PWD/build/siso?ref=XOS-17.0"
 ```
 
 **Standard setup:**
@@ -383,7 +384,7 @@ source build/envsetup.sh
 
 **Oneliner to trigger a build (device = codename, type = user, userdebug, eng):**
 ```bash
-mkdir -p .cache/logs && : > .cache/logs/build.log && nix run 'path:external/xos/devshell#execShell' -- -c 'source local.conf && source build/envsetup.sh && build full aosp_<device>-cp2a-<type> noclean' > .cache/logs/build.log
+mkdir -p .cache/logs && : > .cache/logs/build.log && nix run './external/xos/devshell#execShell' -- -c 'source local.conf && source build/envsetup.sh && build full aosp_<device>-cp2a-<type> noclean' > .cache/logs/build.log
 ```
 
 `local.conf` is an optional user-local file at the tree root (exports like `OUT_DIR`); drop `source local.conf &&` if you don't have one.
