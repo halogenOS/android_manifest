@@ -945,6 +945,15 @@ release/
 
 The public wiki at https://github.com/halogenOS/android_manifest/wiki documents XOS troubleshooting, build/runtime error fixes, and device porting guides. Check it when hitting build or runtime errors. If you work with a local clone of the wiki, pull the latest changes before reading.
 
+### Writing any wiki page
+
+- Write only what a reader needs to act on and cannot infer. No narrative of how the work was done.
+- Keep it general: no device-specific facts, and no examples taken from one device.
+- Do not tell readers where to get device trees, kernels or other sources, and do not recommend one ROM as a base.
+- Leave out lists and statements that go stale as the tree changes, such as which projects the ROM tracks or which
+  tools it lacks for now.
+- The wiki repository is `docs/wiki` in the source tree. Wrap pages at 120 columns.
+
 ### Writing to the wiki's `Fixing-errors` page
 
 When documenting build error fixes:
