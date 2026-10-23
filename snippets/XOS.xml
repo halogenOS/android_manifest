@@ -174,6 +174,7 @@
   <project path="product/custom" name="android_product_custom" remote="XOS" />
   <project path="system/core" name="android_system_core" remote="XOS" merge-aosp="true" />
   <project path="system/memory/libion" name="android_system_memory_libion" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_system_memory_libion#lineage-24.0" />
+  <project path="system/sepolicy" name="android_system_sepolicy" remote="XOS" merge-aosp="true" />
   <project path="system/update_engine" name="android_system_update_engine" remote="XOS" merge-aosp="true" />
   <project path="vendor/codeaurora/telephony" name="android_vendor_codeaurora_telephony" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_codeaurora_telephony#lineage-24.0" />
   <project path="vendor/qcom/opensource/audio-hal/st-hal" name="android_vendor_qcom_opensource_audio-hal_st-hal" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_audio-hal_st-hal#lineage-24.0" />
