@@ -418,8 +418,11 @@ The `build` command:
 **Standard AOSP commands also work:**
 ```bash
 lunch aosp_<device>-<build_id>-userdebug
-m bacon
+m otapackage
 ```
+
+A plain `m` is a regular build: it leaves out every step that needs a signing key or the build date, and everything
+built from them. Signed output comes from the signing run, which `build` runs after the regular build.
 
 ### Device Initialization
 ```bash
