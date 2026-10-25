@@ -371,10 +371,11 @@ aosp-env
 uncommitted edits of tracked files but not untracked files. A bare `external/xos/devshell` is taken for a flake
 registry name and fails. Use the `path:` prefix only where a test needs untracked files.
 
-The devshell builds siso from `build/siso` at the revision locked in `flake.lock`. To try local siso commits, pass the
-checkout in place of the locked revision:
+The devshell builds siso from `build/siso` and Kati from `build/kati` at the revisions locked in `flake.lock`. To try
+local commits, pass the checkout in place of the locked revision, as `siso-src` for siso and `kati-src` for Kati:
 ```bash
 nix build './external/xos/devshell#siso' --override-input siso-src "git+file://$PWD/build/siso?ref=XOS-17.0"
+nix build './external/xos/devshell#kati' --override-input kati-src "git+file://$PWD/build/kati?ref=XOS-17.0"
 ```
 
 **Standard setup:**
