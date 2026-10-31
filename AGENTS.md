@@ -389,6 +389,8 @@ mkdir -p .cache/logs && : > .cache/logs/build.log && nix run './external/xos/dev
 ```
 
 `local.conf` is an optional user-local file at the tree root (exports like `OUT_DIR`); drop `source local.conf &&` if you don't have one.
+`build/envsetup.sh` reads `local.conf` and then every `local.conf.d/*.conf` at the tree root, in byte order of the
+file names, so a later file overrides an earlier one.
 
 ### Key Environment Variables
 Set in `product/halogenOS/vendorsetup.sh`:
