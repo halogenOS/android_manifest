@@ -31,6 +31,10 @@ The code must stay **neutral and reusable**. Exceptions:
 
 **CUSTOM CONFIGURATION RESOURCES.** Put all added configuration resource declarations in `custom_config.xml` in the relevant resource directory. Do not extend the stock `config.xml`. When a cherry-pick adds configuration resources to a stock or upstream-specific configuration file, place those declarations in `custom_config.xml`, preserving their names, values and accompanying upstream comments. Keep unrelated existing resources unchanged.
 
+**LANGUAGE OF NEW CODE.** New components are written in Rust or Kotlin. A new file in an existing Java component
+is Kotlin wherever the module can build Kotlin, and Java only where it cannot. Imported changes keep their language
+(see CHERRY-PICK SCOPE).
+
 **TEST TRAILERS.** A `Test:` trailer records testing of the change's behavior or functionality. Whitespace checks, clean working trees, diff checks and commit hygiene are not tests and must not appear as test results. When no behavioral or functional test was performed, use `Test: none`. Preserve genuine upstream test records when importing commits without presenting them as locally executed tests.
 
 **PUBLISHED HISTORY.** Never force-push or rewrite a published branch in place. If already-pushed commits must change, advance the branch version: `XOS-17.0` → `XOS-17.0.1` → `XOS-17.0.2` and so on. Ask for explicit permission before advancing the branch or beginning the required reticulation. Verify whether the affected commits are pushed before changing their history. Permission to edit or cherry-pick does not authorize branch advancement or reticulation.
@@ -152,7 +156,7 @@ The code must stay **neutral and reusable**. Exceptions:
 1. **Check if LineageOS has the same issue** - if we have a problem, they likely do too. Other ROMs can be checked as well.
 2. **Search for TODOs** - the fix may already be documented but not yet implemented:
    ```bash
-   grep -r "TODO.*<keyword>" product/halogenOS/
+   grep -r "TODO.*<keyword>" product/custom/
    ```
 3. **Find the commit that introduced/removed the code**:
    ```bash
@@ -269,9 +273,7 @@ halogenOS (XOS) is a custom Android ROM based on AOSP (Android Open Source Proje
 - Based directly on AOSP, not LineageOS
 - Uses hardware/device support from LineageOS selectively (only what's needed)
 - Maintains its own manifest, build tools, and product configuration
-- Git server: `git.halogenos.org`
-- GitLab API is used for repository management
-- Uses `$(CUSTOM_PRODUCT_DIR)` variable instead of hardcoded paths (expands to `product/halogenOS`) – this will change soon
+- Git server: `git.halogenos.org` (Forgejo)
 
 ### Working with the Codebase
 **AOSP is huge** - avoid global searches across the entire tree or even large directories like `frameworks/base/`. They take a very long time and are usually unnecessary. Instead:
@@ -286,51 +288,10 @@ halogenOS (XOS) is a custom Android ROM based on AOSP (Android Open Source Proje
 
 ---
 
-## Directory Structure
-
-### Core XOS Directories
-
-| Path | Description |
-|------|-------------|
-| `manifest/` | Main manifest repository with AOSP + XOS snippets |
-| `manifest/snippets/XOS.xml` | XOS-specific project definitions (remote, core repos) |
-| `manifest/snippets/remove.xml` | Projects removed from AOSP |
-| `product/halogenOS/` | Main product configuration (replaces vendor/lineage) - remove this when migrated |
-| `external/xos/` | XOS tools and development environment |
-| `external/xos/xostools/` | Build scripts, helpers (includes `build` command) |
-| `external/xos/xostools-ng/` | Python tools for merging, mirroring, bulletins |
-| `external/xos/devshell/` | Nix-based development environment |
-
-### Hardware Directories (from LineageOS/CLO)
-
-| Path | Description |
-|------|-------------|
-| `device/lineage/sepolicy/` | SELinux policies from LineageOS |
-| `hardware/lineage/` | LineageOS hardware abstraction (compat, interfaces) |
-| `hardware/qcom-caf/` | Qualcomm CodeLinaro (CLO, formerly CAF) hardware |
-
-### Device-Specific (fetched via roomservice/dependencies)
-
-Device trees, kernels, and vendor blobs are **not** part of the base manifest. They are fetched on-demand via:
-- `breakfast <device>` - triggers `roomservice.py`
-- Dependencies defined in `aosp.dependencies` (or `lineage.dependencies` fallback) in device trees
-- Added to `.repo/local_manifests/roomservice.xml`
-
----
-
 ## Manifest System
 
-### Structure
-The manifest (`manifest/default.xml`) contains the full AOSP project list with XOS modifications applied via snippets:
-
-```
-manifest/
-├── default.xml          # Full AOSP manifest (android-17.0.0_r1)
-├── snippets/
-│   ├── XOS.xml          # XOS remote and core projects
-│   └── remove.xml       # Projects removed from AOSP
-└── README.md
-```
+The manifest (`manifest/default.xml`) contains the full AOSP project list with XOS modifications applied via snippets
+(see "Snippet Files" below).
 
 ### XOS Remote Definition (snippets/XOS.xml)
 ```xml
@@ -345,10 +306,11 @@ manifest/
 ### Core XOS Projects (always included)
 - `external/xos` (android_external_xos)
 - `manifest` (android_manifest) - with `merge-aosp="true"`
-- `product/halogenOS` (android_product_halogenOS)
+- `product/custom` (android_product_custom)
 
 ### Removing AOSP Projects
-To remove a project from AOSP, add it to `snippets/remove.xml`:
+Copy the project line from `default.xml` into `snippets/remove.xml` when a tracked repository replaces it, or into
+`snippets/aosp-remove.xml` when it is removed without replacement, and change `project` to `remove-project`:
 ```xml
 <remove-project path="path/to/project" name="platform/path/to/project" />
 ```
@@ -383,9 +345,9 @@ nix build './external/xos/devshell#kati' --override-input kati-src "git+file://$
 source build/envsetup.sh
 ```
 
-**Oneliner to trigger a build (device = codename, type = user, userdebug, eng):**
+**Oneliner to trigger a build (product = `PRODUCT_NAME` of the device, type = user, userdebug, eng):**
 ```bash
-mkdir -p .cache/logs && : > .cache/logs/build.log && nix run './external/xos/devshell#execShell' -- -c 'source local.conf && source build/envsetup.sh && build full aosp_<device>-cp2a-<type> noclean' > .cache/logs/build.log
+mkdir -p .cache/logs && : > .cache/logs/build.log && nix run './external/xos/devshell#execShell' -- -c 'source local.conf && source build/envsetup.sh && build full <product>-cp2a-<type> noclean' > .cache/logs/build.log
 ```
 
 `local.conf` is an optional user-local file at the tree root (exports like `OUT_DIR`); drop `source local.conf &&` if you don't have one.
@@ -393,10 +355,7 @@ mkdir -p .cache/logs && : > .cache/logs/build.log && nix run './external/xos/dev
 file names, so a later file overrides an earlier one.
 
 ### Key Environment Variables
-Set in `product/halogenOS/vendorsetup.sh`:
-- `CUSTOM_PRODUCT` = "halogenOS"
-- `CUSTOM_PRODUCT_DIR` = "product/halogenOS"
-- `CUSTOM_PRODUCT_NAME` = "halogenOS"
+Set in `product/custom/vendorsetup.sh`, after it has read `local.conf`, `local.conf.d/*.conf` and `xostools.sh`:
 - `ROM_VERSION` = extracted from manifest (e.g., "XOS-17.0")
 - `TOP` = source root directory
 
@@ -404,72 +363,49 @@ Set in `product/halogenOS/vendorsetup.sh`:
 
 **XOS `build` command** (from xostools.sh):
 ```bash
-build full aosp_<device>-<build_id>-userdebug
+build full <product>-<build_id>-userdebug
 # Example:
-build full aosp_Pong-cp2a-userdebug
+build full guacamole-cp2a-userdebug
 
 # Dirty build (skip clean):
-build full aosp_Pong-cp2a-userdebug noclean
+build full guacamole-cp2a-userdebug noclean
+
+# One module, without signing:
+build module guacamole-cp2a-userdebug <module> noclean
 ```
 
 The `build` command:
-- Automatically determines optimal thread count
-- Runs `lunch` and `breakfast` as needed
+- Runs `lunch` for the target
 - Runs `make clean` unless `noclean` is specified
-- Executes build with `m --skip-soong-tests`
+- Builds with `m --skip-soong-tests`, with adaptive job scaling unless a thread count is set
+- For `full`: builds `otapackage`, signs it with the keys of `KEYS_DIR` (test keys without it) and names the signed
+  OTA package after the release
+- For `module`: builds only the named module and skips signing
 
 **Standard AOSP commands also work:**
 ```bash
-lunch aosp_<device>-<build_id>-userdebug
+lunch <product>-<build_id>-userdebug
 m otapackage
-```
-
-### Device Initialization
-```bash
-breakfast <device>
-# Triggers roomservice.py to fetch device tree and dependencies
 ```
 
 ---
 
-## Product Configuration ($(CUSTOM_PRODUCT_DIR)/)
+## Product Configuration (product/custom/)
 
-**Important:** Always use `$(CUSTOM_PRODUCT_DIR)` in makefiles instead of hardcoding `product/halogenOS`. This variable is set in `vendorsetup.sh` and ensures portability.
-
-### Directory Structure
-```
-product/halogenOS/
-├── config/
-│   ├── common.mk              # Main common configuration
-│   ├── common_mobile.mk       # Mobile device config
-│   ├── common_full_phone.mk   # Full phone config
-│   ├── branding.mk            # Version/branding properties
-│   ├── BoardConfigKernel.mk   # Kernel build configuration
-│   ├── BoardConfigSoong.mk    # Soong build configuration
-│   ├── overlays.mk            # Runtime Resource Overlays
-│   ├── apps.mk                # Included apps
-│   └── permissions/           # Permission XMLs
-├── build/
-│   └── tools/
-│       └── roomservice.py     # Device tree fetcher
-├── overlay/                   # Static overlays
-├── overlays/                  # Runtime Resource Overlays
-├── bootanimation/             # Boot animation resources
-├── charger/                   # Off-mode charging resources
-├── fonts/                     # Custom fonts
-├── prebuilt/                  # Prebuilt binaries/configs
-├── release/                   # Release configuration
-└── vendorsetup.sh             # Environment setup script
-```
+`build/make` includes `product/custom` for every product: its stock product makefiles (`target/product/base_*.mk`,
+`handheld_*.mk`) inherit the matching files in `product/custom/config/`, and `core/board_config.mk`, `core/config.mk`,
+`core/product_config.mk` and `core/release_config.mk` read the board, characteristics and release files. A device
+product does not inherit anything from `product/custom` itself.
 
 ### Device Product Makefile Pattern
-Device makefiles inherit from XOS configs:
+Device makefiles inherit the stock AOSP product makefiles:
 ```makefile
-# Inherit common XOS configuration
-$(call inherit-product, $(CUSTOM_PRODUCT_DIR)/config/common_full_phone.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
+$(call inherit-product, device/<manufacturer>/<device>/device.mk)
 
-PRODUCT_NAME := aosp_<Device>
-PRODUCT_DEVICE := <Device>
+PRODUCT_NAME := <device>
+PRODUCT_DEVICE := <device>
 PRODUCT_MANUFACTURER := <Manufacturer>
 PRODUCT_BRAND := <Brand>
 PRODUCT_MODEL := <Model>
@@ -477,15 +413,11 @@ PRODUCT_MODEL := <Model>
 
 ---
 
-## Dependencies System (roomservice.py)
+## Device Dependencies
 
-### How It Works
-1. `breakfast <device>` triggers `roomservice.py`
-2. Searches `git.halogenos.org` GitLab API for device repository
-3. Reads `aosp.dependencies` from device tree (falls back to `lineage.dependencies`)
-4. Recursively fetches all dependencies
-5. Adds projects to `.repo/local_manifests/roomservice.xml`
-6. Runs `repo sync` for new projects
+Device trees, kernels, and vendor blobs are **not** part of the base manifest. They are listed in
+`.repo/local_manifests/roomservice.xml` and synced from there. The `aosp.dependencies` file of a device tree names the
+repositories it needs.
 
 ### Dependency File Format (aosp.dependencies)
 ```json
@@ -508,9 +440,6 @@ PRODUCT_MODEL := <Model>
 - Vendor blobs: `android_vendor_<manufacturer>_<device>`
 - Kernels: `android_kernel_<manufacturer>_<soc>`
 - Hardware: `android_hardware_<vendor>`
-
-### Branch Fallback
-If the latest branch doesn't exist, roomservice falls back to branches defined in `custom_default_fallback_revisions` (e.g., `XOS-16.2`).
 
 ---
 
@@ -545,31 +474,17 @@ If the latest branch doesn't exist, roomservice falls back to branches defined i
 
 ### Categories of Projects in XOS.xml
 
-1. **AOSP Forks with XOS changes** (`merge-aosp="true"`):
-   - `frameworks/base`, `frameworks/av`, `frameworks/native`
-   - `system/core`, `system/sepolicy`, `build/make`, `build/soong`
-   - Various `packages/apps/*` and `packages/modules/*`
+1. **AOSP Forks with XOS changes** (`merge-aosp="true"`), e.g. `frameworks/base`, `system/core`, `build/make`
 
-2. **LineageOS Hardware/Device Support**:
-   - `device/lineage/sepolicy`
-   - `hardware/lineage/compat`, `hardware/lineage/interfaces`
-   - Prebuilts: `prebuilts/extract-tools`, `prebuilts/tools-lineage`
+2. **LineageOS Hardware/Device Support**, e.g. `device/lineage/sepolicy`, `hardware/lineage/*`
 
 3. **Qualcomm/CLO Hardware** (`hardware/qcom-caf/`):
-   - Per-SoC directories: `msm8953`, `msm8996`, `sdm845`, `sm8150`, `sm8450`, `sm8550`, `sm8650`, `sm8750`
-   - Each contains: `audio/`, `display/`, `media/` (varies by SoC)
-   - Common: `hardware/qcom-caf/common` with linkfiles for build guards
+   - One directory per SoC, each with the components that SoC needs (`audio/`, `display/`, `media/`, ...)
+   - `hardware/qcom-caf/common` with linkfiles for build guards
 
-4. **GrapheneOS Components**:
-   - `packages/apps/GmsCompat`, `packages/apps/AppCompatConfig`
-   - `external/AppCompatConfig`, `external/GmsCompatConfig`
-   - `packages/apps/Seedvault`
+4. **Components from other projects**, e.g. `packages/apps/Seedvault`
 
-5. **XOS-specific**:
-   - `external/xos` (tools)
-   - `product/halogenOS` (product config)
-   - `packages/overlays/Custom`, `packages/overlays/accents`
-   - `external/custom-fonts`, `external/custom-preference`
+5. **XOS-specific**, e.g. `external/xos` (tools), `product/custom` (product config), `packages/overlays/Custom`
 
 ---
 
@@ -652,8 +567,9 @@ GmsCompat commits live on `android-17-sandboxedplay` branches (per-repo; the nam
 
 **Aconfig Flags for QS Features:**
 - QS feature flags are defined in `packages/SystemUI/aconfig/systemui.aconfig`
-- Flag values are set in `product/halogenOS/release/aconfig/cp2a/com.android.systemui/`
-- Format for enabling flags in `flag_values.textproto`:
+- Flag values are set in `product/custom/release/aconfig/cp2a/<package>/`, one directory per aconfig package with an
+  `Android.bp` (`aconfig_values`) that the `aconfig_value_set` of `aconfig/cp2a/Android.bp` collects
+- Format for enabling flags in the textproto of that directory:
   ```
   flag_value {
     package: "com.android.systemui"
@@ -663,16 +579,15 @@ GmsCompat commits live on `android-17-sandboxedplay` branches (per-repo; the nam
   }
   ```
 
-**QsInCompose (New QS UI):**
-- When `QsInCompose` is enabled, the system uses `quick_settings_tiles_new_default` instead of `quick_settings_tiles_default`
-- Both resources should be overridden in the SystemUI overlay if customizing default tiles
-- Check `QSHost.getDefaultSpecs()` to see which resource is used
+**Default tiles:**
+- `QSHost.getDefaultSpecs()` uses `quick_settings_tiles_default_split` when `QsSplitInternetTile` is enabled and
+  `quick_settings_tiles_default` otherwise
+- Override both resources in the SystemUI overlay when customizing default tiles
 
 **Custom QS Tile Dependencies:**
-- Tiles use Dagger injection via module classes (e.g., `LineageModule.kt`)
+- Tiles use Dagger injection via module classes
 - Tile configs are provided via `@Provides @IntoMap @StringKey(TILE_SPEC)`
-- String resources typically go in `cm_strings.xml` (or similar)
-- Stock tile list in `config.xml` must include new tile specs
+- The stock tile list `quick_settings_tiles_stock` must include new tile specs
 
 **Cherry-picking QS Tiles from Other ROMs:**
 - **Avoid LineageOS SDK dependencies**: Commits using `org.lineageos.internal.*` require LineageOS SDK
@@ -734,7 +649,7 @@ The pattern `vendor.lineage.*.*I*` indicates AIDL interfaces from `hardware/line
 
 | Remote Name | Description |
 |-------------|-------------|
-| `xos` / `XOS` | XOS GitLab (case-sensitive!) |
+| `xos` / `XOS` | XOS Forgejo (case-sensitive!) |
 | `los` | LineageOS GitHub |
 | `aosp` | AOSP upstream |
 | `upstream` | Primary upstream (varies by repo) |
@@ -748,13 +663,13 @@ The pattern `vendor.lineage.*.*I*` indicates AIDL interfaces from `hardware/line
 | ROM | Current Branch Pattern | Example |
 |-----|------------------------|---------|
 | LineageOS | `lineage-24.Y` | `lineage-24.0` (QPR0) |
-| DerpFest | `16.2` | `16.2` (no Android 17 branch yet) |
+| DerpFest | `17` | `17` |
 | Clover | `17` | `17` |
-| YAAP | `sixteen` | `sixteen` (no Android 17 branch yet) |
+| YAAP | `seventeen` | `seventeen` |
 | GrapheneOS | `17` | `17` |
-| crDroid | `16.0` | `16.0` (no Android 17 branch yet) |
+| crDroid | `17.0` | `17.0` |
 
-Last verified 2026-07 - re-check with the GitHub API (see "VERIFY UPSTREAM BRANCHES") before relying on this table.
+Last verified 2026-11-03 - re-check with the GitHub API (see "VERIFY UPSTREAM BRANCHES") before relying on this table.
 
 **LineageOS branch versions:**
 - `lineage-23.0` - Android 16 QPR0
@@ -781,11 +696,11 @@ Repositories typically have these remotes configured:
 
 | Remote | Purpose |
 |--------|---------|
-| `XOS` / `xos` | Primary XOS GitLab (fetch: https, push: ssh) |
+| `XOS` / `xos` | Primary XOS Forgejo (fetch: https, push: ssh) |
 | `xosgh` | XOS GitHub mirror |
 | `aosp` | AOSP upstream |
 | `upstream` | Primary upstream (GrapheneOS, LineageOS, etc.) |
-| `lineage` | LineageOS upstream (in product/halogenOS → vendor/lineage) |
+| `lineage` | LineageOS upstream |
 | Other ROMs | For cherry-picking (yaap, Neoteric-OS, etc.) |
 
 Example from `frameworks/base`:
@@ -811,7 +726,7 @@ bash -c 'cd /path/to/source-tree && source build/envsetup.sh 2>/dev/null && cd p
 ```
 
 Available functions:
-- `addXos` - XOS GitLab with SSH push URL
+- `addXos` - XOS Forgejo with SSH push URL
 - `addLOS` - LineageOS
 - `addAosp` - AOSP
 - `addOther <org>` - other ROMs with `android_` prefix (e.g., `addOther yaap`)
@@ -821,15 +736,17 @@ Available functions:
 
 When cherry-picking commits, check these ROMs for updated versions:
 
-| ROM | GitHub Organization | Branch Pattern | Example frameworks/base URL |
-|-----|---------------------|----------------|----------------------------|
-| LineageOS | `LineageOS` | `lineage-XX.Y` | `https://github.com/LineageOS/android_frameworks_base` |
-| GrapheneOS | `GrapheneOS` | `XX-qprY` | `https://github.com/GrapheneOS/platform_frameworks_base` |
-| DerpFest-AOSP | `DerpFest-AOSP` | `16`, `15` | `https://github.com/DerpFest-AOSP/android_frameworks_base` |
-| YAAP | `yaap` | `sixteen`, `fifteen` | `https://github.com/yaap/frameworks_base` |
-| CalyxOS | `CalyxOS` | `android16-qprX` | `https://gitlab.com/CalyxOS/platform_frameworks_base` |
-| The-Clover-Project | `The-Clover-Project` | TBD | `https://github.com/The-Clover-Project/frameworks_base` |
-| crDroid | `crdroidandroid` | `15.0` | `https://github.com/crdroidandroid/android_frameworks_base` |
+Branches are in "Branch Naming by ROM" above.
+
+| ROM | Organization | Example frameworks/base URL |
+|-----|--------------|-----------------------------|
+| LineageOS | `LineageOS` | `https://github.com/LineageOS/android_frameworks_base` |
+| GrapheneOS | `GrapheneOS` | `https://github.com/GrapheneOS/platform_frameworks_base` |
+| DerpFest-AOSP | `DerpFest-AOSP` | `https://github.com/DerpFest-AOSP/android_frameworks_base` |
+| YAAP | `yaap` | `https://github.com/yaap/frameworks_base` |
+| CalyxOS | `CalyxOS` | `https://gitlab.com/CalyxOS/platform_frameworks_base` |
+| The-Clover-Project | `The-Clover-Project` | `https://github.com/The-Clover-Project/frameworks_base` |
+| crDroid | `crdroidandroid` | `https://github.com/crdroidandroid/android_frameworks_base` |
 
 Note: Repository naming varies - some use `android_` prefix (LineageOS), some use `platform_` prefix (GrapheneOS), some use neither (YAAP).
 
@@ -917,21 +834,8 @@ nix run 'path:external/xos/xostools-ng#list-changes'
 
 ## Release Configuration
 
-### Flag System (product/halogenOS/release/)
-```
-release/
-├── release_config_map.textproto   # Maps release configs
-├── release_configs/cp2a.textproto # cp2a release config
-├── build_config/cp2a.scl          # Build config for cp2a release
-├── flag_declarations/             # Custom flags (textproto)
-│   ├── RELEASE_DEVICE_MAINTAINERS.textproto
-│   └── RELEASE_PLATFORM_SECURITY_PATCH_OVERRIDE.textproto
-├── flag_values/cp2a/              # Flag value overrides (per build id)
-└── aconfig/cp2a/                  # Android config values (per build id)
-```
-
 ### Custom Flags
-- `RELEASE_DEVICE_MAINTAINERS` - Device maintainer info (base64 encoded in build)
+Declared in `product/custom/release/flag_declarations/`:
 - `RELEASE_PLATFORM_SECURITY_PATCH_OVERRIDE` - Override security patch date
 
 ---
