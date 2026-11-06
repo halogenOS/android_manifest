@@ -35,6 +35,11 @@ The code must stay **neutral and reusable**. Exceptions:
 is Kotlin wherever the module can build Kotlin, and Java only where it cannot. Imported changes keep their language
 (see CHERRY-PICK SCOPE).
 
+**AIDL HAL ARCHITECTURE.** New stable AIDL interfaces follow the flow-based architecture described in the
+"Architecture of New Interfaces" section of `docs/wiki/AIDL-HALs.md`. The interface defines the intent, the framework
+publishes a target through a flow, and the device tree provides the HAL that applies the target to hardware. Read and
+follow that section before adding or changing a hardware interface.
+
 **TEST TRAILERS.** A `Test:` trailer records testing of the change's behavior or functionality. Whitespace checks, clean working trees, diff checks and commit hygiene are not tests and must not appear as test results. When no behavioral or functional test was performed, use `Test: none`. Preserve genuine upstream test records when importing commits without presenting them as locally executed tests.
 
 **PUBLISHED HISTORY.** Never force-push or rewrite a published branch in place. If already-pushed commits must change, advance the branch version: `XOS-17.0` → `XOS-17.0.1` → `XOS-17.0.2` and so on. Ask for explicit permission before advancing the branch or beginning the required reticulation. Verify whether the affected commits are pushed before changing their history. Permission to edit or cherry-pick does not authorize branch advancement or reticulation.
