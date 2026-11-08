@@ -162,6 +162,7 @@
   <project path="hardware/qcom/sm8150/display" name="android_hardware_qcom_sm8150_display" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_sm8150_display#lineage-24.0" />
   <project path="hardware/qcom/sm8150/gps" name="android_hardware_qcom_sm8150_gps" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_sm8150_gps#lineage-24.0" />
   <project path="hardware/qcom/wlan" name="android_hardware_qcom_wlan" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_hardware_qcom_wlan#lineage-24.0" />
+  <project path="kernel/configs" name="android_kernel_configs" remote="XOS" merge-aosp="true" />
   <project path="manifest" name="android_manifest" remote="XOS" merge-aosp="true">
     <linkfile src="AGENTS.md" dest="AGENTS.md" />
     <linkfile src="CLAUDE.md" dest="CLAUDE.md" />
