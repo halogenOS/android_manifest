@@ -60,6 +60,7 @@
   <project path="external/htop" name="android_external_htop" remote="XOS" upstream="https://github.com/LineageOS/android_external_htop#lineage-24.0" />
   <project path="external/json-c" name="android_external_json-c" remote="XOS" upstream="https://github.com/LineageOS/android_external_json-c#lineage-24.0" />
   <project path="external/libncurses" name="android_external_libncurses" remote="XOS" upstream="https://github.com/LineageOS/android_external_libncurses#lineage-24.0" />
+  <project path="external/lucide-icons" name="android_external_lucide-icons" remote="XOS" upstream="https://github.com/lucide-icons/lucide#main" />
   <project path="external/mksh" name="android_external_mksh" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_external_mksh#lineage-24.0" />
   <project path="external/xos" name="android_external_xos" remote="XOS">
     <linkfile src="devshell/toplevel.envrc" dest=".envrc" />
