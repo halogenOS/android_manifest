@@ -75,6 +75,7 @@
   <project path="frameworks/native" name="android_frameworks_native" remote="XOS" merge-aosp="true" />
   <project path="hardware/custom/interfaces" name="android_hardware_custom_interfaces" remote="XOS" />
   <project path="hardware/google/pixel" name="android_hardware_google_pixel" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_google_pixel#lineage-24.0" />
+  <project path="hardware/interfaces" name="android_hardware_interfaces" remote="XOS" merge-aosp="true" />
   <project path="hardware/lineage/compat" name="android_hardware_lineage_compat" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_lineage_compat#lineage-24.0" />
   <project path="hardware/lineage/interfaces" name="android_hardware_lineage_interfaces" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_lineage_interfaces#lineage-24.0" />
   <project path="hardware/qcom-caf/bootctrl" name="android_hardware_qcom-caf_bootctrl" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_bootctrl#lineage-24.0-caf" />
