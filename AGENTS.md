@@ -40,6 +40,11 @@ is Kotlin wherever the module can build Kotlin, and Java only where it cannot. I
 publishes a target through a flow, and the device tree provides the HAL that applies the target to hardware. Read and
 follow that section before adding or changing a hardware interface.
 
+**CUSTOM SERVICES FOR MISSING APIS.** When AOSP has no API for a value or an operation a feature needs, add a custom
+service in a neutral package, hosted in the component that owns the facts, and obtain it wherever it is needed. Never
+copy the internals of another component into a caller, for example codec values into a settings library. The ROM uses
+the service, and apps may use it for extended features when it is present, since other ROMs do not have it.
+
 **FIX AT THE ROOT.** When a check fails or existing technical debt is in the way, fix the cause where it is. Do not
 relax or disable the check, and do not add a workaround or more debt on top. A check applies to every device and
 every build the same way. Where a workaround already exists, remove it together with its cause instead of extending
