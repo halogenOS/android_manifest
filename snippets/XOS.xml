@@ -13,6 +13,7 @@
     pushurl="git@github.com:halogenOS"
   />
 
+  <project path="art" name="android_art" remote="XOS" merge-aosp="true" />
   <project path="bionic" name="android_bionic" remote="XOS" merge-aosp="true" />
   <project path="bootable/deprecated-ota" name="android_bootable_deprecated-ota" remote="XOS" merge-aosp="true" />
   <project path="bootable/recovery" name="android_bootable_recovery" remote="XOS" upstream="https://github.com/LineageOS/android_bootable_recovery#lineage-24.0" />
@@ -47,6 +48,7 @@
   <project path="docs/wiki" name="android_manifest.wiki" remote="XOS-gh" revision="refs/heads/master" />
   <project path="external/aidl-parser-rs" name="android_external_aidl-parser-rs" remote="XOS" upstream="https://github.com/bwalter/rust-aidl-parser#main" />
   <project path="external/ant-wireless/hidl" name="android_external_ant-wireless_hidl" remote="XOS" upstream="https://github.com/LineageOS/android_external_ant-wireless_hidl#lineage-24.0" />
+  <project path="external/AppCompatConfig" name="android_external_AppCompatConfig" remote="XOS" upstream="https://github.com/GrapheneOS/platform_external_AppCompatConfig#17" />
   <project path="external/bash" name="android_external_bash" remote="XOS" upstream="https://github.com/LineageOS/android_external_bash#lineage-24.0" />
   <project path="external/chromium-webview/patches" name="android_external_chromium-webview_patches" remote="XOS" upstream="https://github.com/LineageOS/android_external_chromium-webview_patches#main">
     <linkfile src="os_pickup.bp" dest="external/chromium-webview/Android.bp" />
@@ -57,6 +59,7 @@
   <project path="external/chromium-webview/prebuilt/x86_64" name="android_external_chromium-webview_prebuilt_x86_64" remote="XOS" clone-depth="1" upstream="https://github.com/LineageOS/android_external_chromium-webview_prebuilt_x86_64#main" />
   <project path="external/dtc" name="android_external_dtc" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_external_dtc#lineage-24.0" />
   <project path="external/e2fsprogs" name="android_external_e2fsprogs" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_external_e2fsprogs#lineage-24.0" />
+  <project path="external/GmsCompatConfig" name="android_external_GmsCompatConfig" remote="XOS" upstream="https://github.com/GrapheneOS/platform_external_GmsCompatConfig#17" />
   <project path="external/gptfdisk" name="android_external_gptfdisk" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_external_gptfdisk#lineage-24.0" />
   <project path="external/htop" name="android_external_htop" remote="XOS" upstream="https://github.com/LineageOS/android_external_htop#lineage-24.0" />
   <project path="external/json-c" name="android_external_json-c" remote="XOS" upstream="https://github.com/LineageOS/android_external_json-c#lineage-24.0" />
@@ -76,6 +79,7 @@
   <project path="frameworks/libs/systemui" name="android_frameworks_libs_systemui" remote="XOS" merge-aosp="true" />
   <project path="frameworks/minikin" name="android_frameworks_minikin" remote="XOS" merge-aosp="true" />
   <project path="frameworks/native" name="android_frameworks_native" remote="XOS" merge-aosp="true" />
+  <project path="frameworks/opt/telephony" name="android_frameworks_opt_telephony" remote="XOS" merge-aosp="true" />
   <project path="hardware/custom/interfaces" name="android_hardware_custom_interfaces" remote="XOS" />
   <project path="hardware/google/pixel" name="android_hardware_google_pixel" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_google_pixel#lineage-24.0" />
   <project path="hardware/interfaces" name="android_hardware_interfaces" remote="XOS" merge-aosp="true" />
@@ -167,10 +171,12 @@
   <project path="hardware/qcom/sm8150/gps" name="android_hardware_qcom_sm8150_gps" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_sm8150_gps#lineage-24.0" />
   <project path="hardware/qcom/wlan" name="android_hardware_qcom_wlan" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_hardware_qcom_wlan#lineage-24.0" />
   <project path="kernel/configs" name="android_kernel_configs" remote="XOS" merge-aosp="true" />
+  <project path="libcore" name="android_libcore" remote="XOS" merge-aosp="true" />
   <project path="manifest" name="android_manifest" remote="XOS" merge-aosp="true">
     <linkfile src="AGENTS.md" dest="AGENTS.md" />
     <linkfile src="CLAUDE.md" dest="CLAUDE.md" />
   </project>
+  <project path="packages/apps/AppCompatConfig" name="android_packages_apps_AppCompatConfig" remote="XOS" upstream="https://github.com/GrapheneOS/platform_packages_apps_AppCompatConfig#17" />
   <project path="packages/apps/Camelot" name="android_packages_apps_Camelot" remote="XOS" upstream="https://github.com/LineageOS/android_packages_apps_Camelot#lineage-24.0" />
   <project path="packages/apps/ClockStyles" name="android_packages_apps_ClockStyles" remote="XOS" />
   <project path="packages/apps/Contacts" name="android_packages_apps_Contacts" remote="XOS" upstream="https://github.com/LineageOS/android_packages_apps_Contacts#lineage-24.0" />
@@ -179,6 +185,7 @@
   <project path="packages/apps/Etar" name="android_packages_apps_Etar" remote="XOS" upstream="https://github.com/LineageOS/android_packages_apps_Etar#lineage-23.2" />
   <project path="packages/apps/EuiccPolicy" name="android_packages_apps_EuiccPolicy" remote="XOS" upstream="https://github.com/LineageOS/android_packages_apps_EuiccPolicy#lineage-24.0" />
   <project path="packages/apps/ExactCalculator" name="android_packages_apps_ExactCalculator" remote="XOS" upstream="https://github.com/LineageOS/android_packages_apps_ExactCalculator#lineage-24.0" />
+  <project path="packages/apps/GmsCompat" name="android_packages_apps_GmsCompat" remote="XOS" upstream="https://github.com/GrapheneOS/platform_packages_apps_GmsCompat#17" />
   <project path="packages/apps/Jelly" name="android_packages_apps_Jelly" remote="XOS" upstream="https://github.com/LineageOS/android_packages_apps_Jelly#lineage-24.0" />
   <project path="packages/apps/Launcher3" name="android_packages_apps_Launcher3" remote="XOS" revision="XOS-17.0.2" merge-aosp="true" />
   <project path="packages/apps/Messaging" name="android_packages_apps_Messaging" remote="XOS" merge-aosp="true" />
@@ -189,10 +196,17 @@
   <project path="packages/apps/WallpaperPicker2" name="android_packages_apps_WallpaperPicker2" remote="XOS" merge-aosp="true" />
   <project path="packages/apps/Wallpapers" name="android_packages_apps_Wallpapers" remote="XOS" />
   <project path="packages/inputmethods/LatinIME" name="android_packages_inputmethods_LatinIME" remote="XOS" merge-aosp="true" />
+  <project path="packages/modules/AppSearch" name="android_packages_modules_AppSearch" remote="XOS" merge-aosp="true" />
   <project path="packages/modules/Bluetooth" name="android_packages_modules_Bluetooth" remote="XOS" merge-aosp="true" />
+  <project path="packages/modules/ConfigInfrastructure" name="android_packages_modules_ConfigInfrastructure" remote="XOS" merge-aosp="true" />
   <project path="packages/modules/Connectivity" name="android_packages_modules_Connectivity" remote="XOS" merge-aosp="true" />
+  <project path="packages/modules/Nfc" name="android_packages_modules_Nfc" remote="XOS" merge-aosp="true" />
+  <project path="packages/modules/Permission" name="android_packages_modules_Permission" remote="XOS" merge-aosp="true" />
+  <project path="packages/modules/StatsD" name="android_packages_modules_StatsD" remote="XOS" merge-aosp="true" />
   <project path="packages/overlays/Custom" name="android_packages_overlays_Custom" remote="XOS" />
   <project path="packages/overlays/accents" name="android_packages_overlays_accents" remote="XOS" />
+  <project path="packages/providers/DownloadProvider" name="android_packages_providers_DownloadProvider" remote="XOS" merge-aosp="true" />
+  <project path="packages/providers/TelephonyProvider" name="android_packages_providers_TelephonyProvider" remote="XOS" merge-aosp="true" />
   <project path="packages/resources/custom" name="android_packages_resources_custom" remote="XOS" />
   <project path="packages/resources/devicesettings" name="android_packages_resources_devicesettings" remote="XOS" upstream="https://github.com/LineageOS/android_packages_resources_devicesettings#lineage-24.0" />
   <project path="packages/resources/lineage" name="android_packages_resources_lineage" remote="XOS" />
@@ -203,8 +217,10 @@
   <project path="system/fs/fs_mgr" name="android_system_fs_fs_mgr" remote="XOS" merge-aosp="true" />
   <project path="system/memory/libion" name="android_system_memory_libion" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_system_memory_libion#lineage-24.0" />
   <project path="system/sepolicy" name="android_system_sepolicy" remote="XOS" merge-aosp="true" />
+  <project path="system/tools/aidl" name="android_system_tools_aidl" remote="XOS" merge-aosp="true" />
   <project path="system/update_engine" name="android_system_update_engine" remote="XOS" merge-aosp="true" />
   <project path="system/vold" name="android_system_vold" remote="XOS" revision="XOS-17.0.2" merge-aosp="true" />
+  <project path="tools/metalava" name="android_tools_metalava" remote="XOS" merge-aosp="true" />
   <project path="vendor/apn" name="android_vendor_apn" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_apn#main" />
   <project path="vendor/codeaurora/telephony" name="android_vendor_codeaurora_telephony" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_codeaurora_telephony#lineage-24.0" />
   <project path="vendor/qcom/opensource/audio-hal/st-hal" name="android_vendor_qcom_opensource_audio-hal_st-hal" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_qcom_opensource_audio-hal_st-hal#lineage-24.0" />
