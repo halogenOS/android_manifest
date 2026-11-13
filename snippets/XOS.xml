@@ -45,6 +45,7 @@
   <project path="device/qcom/sepolicy_vndr/sm8750" name="android_device_qcom_sepolicy_vndr_sm8750" remote="XOS" upstream="https://github.com/LineageOS/android_device_qcom_sepolicy_vndr#lineage-24.0-caf-sm8750" />
   <project path="device/qcom/sepolicy_vndr/sm8850" name="android_device_qcom_sepolicy_vndr_sm8850" remote="XOS" upstream="https://github.com/LineageOS/android_device_qcom_sepolicy_vndr#lineage-24.0-caf-sm8850" />
   <project path="docs/wiki" name="android_manifest.wiki" remote="XOS-gh" revision="refs/heads/master" />
+  <project path="external/aidl-parser-rs" name="android_external_aidl-parser-rs" remote="XOS" upstream="https://github.com/bwalter/rust-aidl-parser#main" />
   <project path="external/ant-wireless/hidl" name="android_external_ant-wireless_hidl" remote="XOS" upstream="https://github.com/LineageOS/android_external_ant-wireless_hidl#lineage-24.0" />
   <project path="external/bash" name="android_external_bash" remote="XOS" upstream="https://github.com/LineageOS/android_external_bash#lineage-24.0" />
   <project path="external/chromium-webview/patches" name="android_external_chromium-webview_patches" remote="XOS" upstream="https://github.com/LineageOS/android_external_chromium-webview_patches#main">
