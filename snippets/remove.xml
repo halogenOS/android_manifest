@@ -22,6 +22,7 @@
   <remove-project path="external/mksh" name="platform/external/mksh" groups="pdk" />
   <remove-project path="external/tinycompress" name="platform/external/tinycompress" groups="pdk" />
   <remove-project path="external/zstd" name="platform/external/zstd" groups="pdk" />
+  <remove-project path="external/zxing" name="platform/external/zxing" groups="pdk" />
   <remove-project path="frameworks/av" name="platform/frameworks/av" groups="pdk,sysui-studio" />
   <remove-project path="frameworks/base" name="platform/frameworks/base" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
   <remove-project path="frameworks/libs/systemui" name="platform/frameworks/libs/systemui" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
