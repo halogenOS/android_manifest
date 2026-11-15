@@ -205,6 +205,7 @@
   <project path="packages/modules/Nfc" name="android_packages_modules_Nfc" remote="XOS" merge-aosp="true" />
   <project path="packages/modules/Permission" name="android_packages_modules_Permission" remote="XOS" merge-aosp="true" />
   <project path="packages/modules/StatsD" name="android_packages_modules_StatsD" remote="XOS" merge-aosp="true" />
+  <project path="packages/modules/Wifi" name="android_packages_modules_Wifi" remote="XOS" merge-aosp="true" />
   <project path="packages/overlays/Custom" name="android_packages_overlays_Custom" remote="XOS" />
   <project path="packages/overlays/accents" name="android_packages_overlays_accents" remote="XOS" />
   <project path="packages/providers/DownloadProvider" name="android_packages_providers_DownloadProvider" remote="XOS" merge-aosp="true" />
