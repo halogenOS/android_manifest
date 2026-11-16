@@ -56,6 +56,7 @@
   <remove-project path="packages/providers/DownloadProvider" name="platform/packages/providers/DownloadProvider" groups="pdk-cw-fs,pdk-fs" />
   <remove-project path="packages/providers/TelephonyProvider" name="platform/packages/providers/TelephonyProvider" groups="pdk-cw-fs,pdk-fs" />
   <remove-project path="platform_testing" name="platform/platform_testing" groups="pdk-fs,pdk-cw-fs,cts,sysui-studio" />
+  <remove-project path="system/chre" name="platform/system/chre" groups="pdk" />
   <remove-project path="system/core" name="platform/system/core" groups="pdk" />
   <remove-project path="system/fs/fs_mgr" name="platform/system/fs/fs_mgr" groups="pdk" />
   <remove-project path="system/memory/libion" name="platform/system/memory/libion" groups="pdk" />
