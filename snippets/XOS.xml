@@ -216,6 +216,7 @@
   <project path="platform_testing" name="android_platform_testing" remote="XOS" merge-aosp="true" />
   <project path="prebuilts/tools-lineage" name="android_prebuilts_tools-lineage" remote="XOS" upstream="https://github.com/LineageOS/android_prebuilts_tools-lineage#lineage-24.0" clone-depth="1" />
   <project path="product/custom" name="android_product_custom" remote="XOS" />
+  <project path="system/apex" name="android_system_apex" remote="XOS" merge-aosp="true" />
   <project path="system/chre" name="android_system_chre" remote="XOS" merge-aosp="true" />
   <project path="system/core" name="android_system_core" remote="XOS" merge-aosp="true" />
   <project path="system/fs/fs_mgr" name="android_system_fs_fs_mgr" remote="XOS" merge-aosp="true" />
