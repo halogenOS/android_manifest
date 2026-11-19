@@ -20,7 +20,6 @@ The code must stay **neutral and reusable**. Exceptions:
 - Perform ordinary source reading, commit analysis and cherry-picking inline. Routine picks do not need a workflow.
 - Use an implementation, review and verification process for feature development and substantial implementation work. Stage-specific workflow restrictions do not apply to inline work or manual cherry-picks.
 - Run ROM implementation workflows directly in the source tree's existing checkouts. Do not create worktrees or worktree-like repo structures for ROM sources.
-- Work serially in the ROM tree. Do not overlap implementation runs or run one alongside a build.
 - Separate tool projects under `.cache`, including the review board and scratchpad, use implementation workflows and worktrees inside their own project directories.
 
 **CHERRY-PICK SCOPE.** Import the selected change without expanding it into separate implementation work.
