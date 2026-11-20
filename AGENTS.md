@@ -805,11 +805,12 @@ nix run path:external/xos/xostools-ng#reticulate-splines
 ```
 
 ### What It Does
-1. Parses `manifest/snippets/XOS.xml` for projects with `upstream="..."` attribute
+1. Parses `manifest/snippets/XOS.xml` for projects with a `merge-aosp="true"` or `upstream="..."` attribute
 2. For each project:
    - Clones/initializes the repo if needed
-   - Fetches from the upstream URL
-   - Checks out the upstream branch → creates XOS-17.0 branch
+   - Fetches from the upstream URL, or from AOSP for `merge-aosp="true"`
+   - Checks out the upstream branch, or the AOSP revision of `.repo/manifests/default.xml` → creates XOS-17.0 branch
+   - Creates the repository on git.halogenos.org (and on the GitHub mirror) if it does not exist
    - Pushes to XOS remote
 3. Skips projects where XOS-17.0 branch already exists
 
@@ -832,7 +833,7 @@ To quickly create XOS-17.0 branches from XOS-16.2 (for repos without external up
 4. Commit and push manifest
 
 ### Project Types
-- **With `merge-aosp="true"`**: AOSP forks - reticulate-splines skips these (handled differently)
+- **With `merge-aosp="true"`**: AOSP forks - processed by reticulate-splines, branched from the AOSP revision
 - **With `upstream="..."`**: Will be processed by reticulate-splines
 - **Without upstream**: Pure XOS repos - need manual branch creation or temporary upstream trick
 
