@@ -48,6 +48,7 @@
   <project path="device/qcom/sepolicy_vndr/sm8850" name="android_device_qcom_sepolicy_vndr_sm8850" remote="XOS" upstream="https://github.com/LineageOS/android_device_qcom_sepolicy_vndr#lineage-24.0-caf-sm8850" />
   <project path="docs/wiki" name="android_manifest.wiki" remote="XOS-gh" revision="refs/heads/master" />
   <project path="external/aac" name="android_external_aac" remote="XOS" merge-aosp="true" />
+  <project path="external/adwaita-fonts" name="android_external_adwaita-fonts" remote="XOS" upstream="https://gitlab.gnome.org/GNOME/adwaita-fonts#tag|51.0" />
   <project path="external/aidl-parser-rs" name="android_external_aidl-parser-rs" remote="XOS" upstream="https://github.com/bwalter/rust-aidl-parser#main" />
   <project path="external/ant-wireless/hidl" name="android_external_ant-wireless_hidl" remote="XOS" upstream="https://github.com/LineageOS/android_external_ant-wireless_hidl#lineage-24.0" />
   <project path="external/AppCompatConfig" name="android_external_AppCompatConfig" remote="XOS" upstream="https://github.com/GrapheneOS/platform_external_AppCompatConfig#17" />
@@ -64,7 +65,10 @@
   <project path="external/e2fsprogs" name="android_external_e2fsprogs" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_external_e2fsprogs#lineage-24.0" />
   <project path="external/GmsCompatConfig" name="android_external_GmsCompatConfig" remote="XOS" upstream="https://github.com/GrapheneOS/platform_external_GmsCompatConfig#17" />
   <project path="external/exfatprogs" name="android_external_exfatprogs" remote="XOS" merge-aosp="true" />
+  <project path="external/figtree" name="android_external_figtree" remote="XOS" upstream="https://github.com/erikdkennedy/figtree#tag|v2.0.3" />
   <project path="external/freetype" name="android_external_freetype" remote="XOS" merge-aosp="true" />
+  <project path="external/google-fonts/lato" name="android_external_google-fonts_lato" remote="XOS" merge-aosp="true" />
+  <project path="external/google-fonts/rubik" name="android_external_google-fonts_rubik" remote="XOS" merge-aosp="true" />
   <project path="external/gptfdisk" name="android_external_gptfdisk" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_external_gptfdisk#lineage-24.0" />
   <project path="external/hplip" name="android_external_hplip" remote="XOS" merge-aosp="true" />
   <project path="external/htop" name="android_external_htop" remote="XOS" upstream="https://github.com/LineageOS/android_external_htop#lineage-24.0" />

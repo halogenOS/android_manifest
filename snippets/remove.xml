@@ -23,6 +23,8 @@
   <remove-project path="external/e2fsprogs" name="platform/external/e2fsprogs" groups="pdk" />
   <remove-project path="external/exfatprogs" name="platform/external/exfatprogs" groups="pdk" />
   <remove-project path="external/freetype" name="platform/external/freetype" groups="pdk" />
+  <remove-project path="external/google-fonts/lato" name="platform/external/google-fonts/lato" groups="pdk" />
+  <remove-project path="external/google-fonts/rubik" name="platform/external/google-fonts/rubik" groups="pdk" />
   <remove-project path="external/gptfdisk" name="platform/external/gptfdisk" groups="pdk" />
   <remove-project path="external/hplip" name="platform/external/hplip" groups="pdk" />
   <remove-project path="external/kotlinx.serialization" name="platform/external/kotlinx.serialization" groups="pdk" />
