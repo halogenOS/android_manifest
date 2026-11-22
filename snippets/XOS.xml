@@ -192,6 +192,8 @@
   <project path="hardware/qcom/sm8150/gps" name="android_hardware_qcom_sm8150_gps" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_sm8150_gps#lineage-24.0" />
   <project path="hardware/qcom/wlan" name="android_hardware_qcom_wlan" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_hardware_qcom_wlan#lineage-24.0" />
   <project path="hardware/st/nfc" name="android_hardware_st_nfc" remote="XOS" merge-aosp="true" />
+  <project path="kernel/common" name="android_kernel_common" remote="XOS" upstream="https://android.googlesource.com/kernel/common#android16-6.12" />
+  <project path="kernel/common-modules/virtual-device" name="android_kernel_common-modules_virtual-device" remote="XOS" upstream="https://android.googlesource.com/kernel/common-modules/virtual-device#android16-6.12" />
   <project path="kernel/configs" name="android_kernel_configs" remote="XOS" merge-aosp="true" />
   <project path="libcore" name="android_libcore" remote="XOS" merge-aosp="true" />
   <project path="manifest" name="android_manifest" remote="XOS" merge-aosp="true">
@@ -268,6 +270,7 @@
   <project path="system/tools/aidl" name="android_system_tools_aidl" remote="XOS" merge-aosp="true" />
   <project path="system/update_engine" name="android_system_update_engine" remote="XOS" merge-aosp="true" />
   <project path="system/vold" name="android_system_vold" remote="XOS" revision="XOS-17.0.2" merge-aosp="true" />
+  <project path="tools/asuite" name="android_tools_asuite" remote="XOS" merge-aosp="true" />
   <project path="tools/metalava" name="android_tools_metalava" remote="XOS" merge-aosp="true" />
   <project path="trusty/user/base" name="android_trusty_user_base" remote="XOS" merge-aosp="true" />
   <project path="vendor/apn" name="android_vendor_apn" remote="XOS" upstream="https://github.com/LineageOS/android_vendor_apn#main" />
