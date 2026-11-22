@@ -21,6 +21,7 @@
   <remove-project path="external/chromium-webview" name="platform/external/chromium-webview" groups="pdk" clone-depth="1" />
   <remove-project path="external/dtc" name="platform/external/dtc" groups="pdk" />
   <remove-project path="external/e2fsprogs" name="platform/external/e2fsprogs" groups="pdk" />
+  <remove-project path="external/elfutils" name="platform/external/elfutils" groups="pdk" />
   <remove-project path="external/exfatprogs" name="platform/external/exfatprogs" groups="pdk" />
   <remove-project path="external/freetype" name="platform/external/freetype" groups="pdk" />
   <remove-project path="external/google-fonts/lato" name="platform/external/google-fonts/lato" groups="pdk" />
