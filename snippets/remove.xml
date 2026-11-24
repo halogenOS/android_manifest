@@ -32,6 +32,7 @@
   <remove-project path="external/libcupsfilters" name="platform/external/libcupsfilters" groups="pdk" />
   <remove-project path="external/libhevc" name="platform/external/libhevc" groups="pdk" />
   <remove-project path="external/libjxl" name="platform/external/libjxl" groups="pdk" />
+  <remove-project path="external/libldac" name="platform/external/libldac" groups="pdk" />
   <remove-project path="external/libmonet" name="platform/external/libmonet" groups="pdk,sysui-studio" />
   <remove-project path="external/libopenapv" name="platform/external/libopenapv" groups="pdk" />
   <remove-project path="external/libpng" name="platform/external/libpng" groups="pdk" />
