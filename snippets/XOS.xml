@@ -50,6 +50,7 @@
   <project path="external/aac" name="android_external_aac" remote="XOS" merge-aosp="true" />
   <project path="external/adwaita-fonts" name="android_external_adwaita-fonts" remote="XOS" upstream="https://gitlab.gnome.org/GNOME/adwaita-fonts#tag|51.0" />
   <project path="external/aidl-parser-rs" name="android_external_aidl-parser-rs" remote="XOS" upstream="https://github.com/bwalter/rust-aidl-parser#main" />
+  <project path="external/android_bp" name="android_external_android_bp" remote="XOS" upstream="https://github.com/tardyp/rs-bp#master" />
   <project path="external/ant-wireless/hidl" name="android_external_ant-wireless_hidl" remote="XOS" upstream="https://github.com/LineageOS/android_external_ant-wireless_hidl#lineage-24.0" />
   <project path="external/AppCompatConfig" name="android_external_AppCompatConfig" remote="XOS" upstream="https://github.com/GrapheneOS/platform_external_AppCompatConfig#17" />
   <project path="external/avb" name="android_external_avb" remote="XOS" merge-aosp="true" />
