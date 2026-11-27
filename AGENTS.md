@@ -431,7 +431,10 @@ PRODUCT_MODEL := <Model>
 
 Device trees, kernels, and vendor blobs are **not** part of the base manifest. They are listed in
 `.repo/local_manifests/roomservice.xml` and synced from there. The `aosp.dependencies` file of a device tree names the
-repositories it needs.
+repositories it needs. Do not add these lines by hand: `fetch-device <device>` adds a device tree that is not in the
+tree yet and every repository that the dependency files list, and syncs them, and every `lunch` does the same for the
+device trees and vendor trees used by the product it selects. A repository that only some products need, such as the
+kernel sources of the emulator in `device/generic/goldfish`, is listed by their tree and never by the base manifest.
 
 ### Dependency File Format (aosp.dependencies)
 ```json
@@ -444,10 +447,15 @@ repositories it needs.
   {
     "repository": "android_kernel_<manufacturer>_<soc>",
     "target_path": "kernel/<manufacturer>/<soc>",
-    "revision": "XOS-17.0"
+    "revision": "XOS-17.0",
+    "upstream": "https://github.com/LineageOS/android_kernel_<manufacturer>_<soc>#lineage-24.0"
   }
 ]
 ```
+
+`repository` and `target_path` are required. `remote` and `revision` default to the remote and branch of
+`external/xos`. `upstream` (`<url>#<branch>`, as in `XOS.xml`) becomes the `upstream` attribute that merge-upstream
+reads. `clone_depth`, a positive whole number, becomes `clone-depth`, so repo fetches only that many commits.
 
 ### Repository Naming Convention
 - Device trees: `android_device_<manufacturer>_<device>`
