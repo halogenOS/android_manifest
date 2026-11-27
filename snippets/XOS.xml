@@ -193,8 +193,6 @@
   <project path="hardware/qcom/sm8150/gps" name="android_hardware_qcom_sm8150_gps" remote="XOS" upstream="https://github.com/LineageOS/android_hardware_qcom_sm8150_gps#lineage-24.0" />
   <project path="hardware/qcom/wlan" name="android_hardware_qcom_wlan" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_hardware_qcom_wlan#lineage-24.0" />
   <project path="hardware/st/nfc" name="android_hardware_st_nfc" remote="XOS" merge-aosp="true" />
-  <project path="kernel/common" name="android_kernel_common" remote="XOS" upstream="https://android.googlesource.com/kernel/common#android16-6.12" />
-  <project path="kernel/common-modules/virtual-device" name="android_kernel_common-modules_virtual-device" remote="XOS" upstream="https://android.googlesource.com/kernel/common-modules/virtual-device#android16-6.12" />
   <project path="kernel/configs" name="android_kernel_configs" remote="XOS" merge-aosp="true" />
   <project path="libcore" name="android_libcore" remote="XOS" merge-aosp="true" />
   <project path="manifest" name="android_manifest" remote="XOS" merge-aosp="true">
