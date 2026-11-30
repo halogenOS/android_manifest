@@ -78,6 +78,7 @@
   <project path="external/libcupsfilters" name="android_external_libcupsfilters" remote="XOS" merge-aosp="true" />
   <project path="external/libhevc" name="android_external_libhevc" remote="XOS" merge-aosp="true" />
   <project path="external/libjxl" name="android_external_libjxl" remote="XOS" merge-aosp="true" />
+  <project path="external/libldac" name="android_external_libldac" remote="XOS" merge-aosp="true" />
   <project path="external/libmonet" name="android_external_libmonet" remote="XOS" merge-aosp="true" />
   <project path="external/libncurses" name="android_external_libncurses" remote="XOS" upstream="https://github.com/LineageOS/android_external_libncurses#lineage-24.0" />
   <project path="external/libopenapv" name="android_external_libopenapv" remote="XOS" merge-aosp="true" />
