@@ -75,6 +75,15 @@ it.
   git log --format='%h %s | %(trailers:key=Category,valueonly)' <remote>/<branch>..HEAD
   ```
 
+**`Depends-On:` TRAILERS FOR CROSS-REPO DEPENDENCIES.** Whenever a commit depends on an unpushed commit in another repository (for example new Soong modules, framework APIs, AIDL interfaces, manifest entries, or resources that must land before or together with it), declare every dependency in the trailer block using:
+```
+Depends-On: <repo_name>:<commit_hash>
+```
+- Repeat the `Depends-On:` line to list multiple dependencies (for example `Depends-On: android_frameworks_base:<commit_hash>` and `Depends-On: android_manifest:<commit_hash>`).
+- Use the repository's manifest `name` attribute and the target commit hash.
+- Update the hash whenever a referenced unpushed commit is rewritten (such as when unmarking `DO NOT PUSH:`).
+- The review board reads these trailers, links each target commit, and blocks pushing any commit before all of its `Depends-On:` commits have been pushed.
+
 **SCRATCH FILES.** Keep temporary files (logs, research notes, plans) in a `.cache` directory at the top of the source tree (the tree root is not a git repo, so nothing picks it up). Do not put a `.cache` directory inside repos that contain `Android.bp` files - for those, fall back to `/tmp`.
 
 **VERIFY BEFORE COPYING.** When copying code from a reference commit:
