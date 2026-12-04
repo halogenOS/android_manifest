@@ -50,6 +50,7 @@
   <project path="external/aac" name="android_external_aac" remote="XOS" merge-aosp="true" />
   <project path="external/adwaita-fonts" name="android_external_adwaita-fonts" remote="XOS" upstream="https://gitlab.gnome.org/GNOME/adwaita-fonts#tag|51.0" />
   <project path="external/aidl-parser-rs" name="android_external_aidl-parser-rs" remote="XOS" upstream="https://github.com/bwalter/rust-aidl-parser#main" />
+  <project path="external/android_bp" name="android_external_android_bp" remote="XOS" upstream="https://github.com/tardyp/rs-bp#master" />
   <project path="external/ant-wireless/hidl" name="android_external_ant-wireless_hidl" remote="XOS" upstream="https://github.com/LineageOS/android_external_ant-wireless_hidl#lineage-24.0" />
   <project path="external/AppCompatConfig" name="android_external_AppCompatConfig" remote="XOS" upstream="https://github.com/GrapheneOS/platform_external_AppCompatConfig#17" />
   <project path="external/avb" name="android_external_avb" remote="XOS" merge-aosp="true" />
@@ -86,6 +87,13 @@
   <project path="external/libppd" name="android_external_libppd" remote="XOS" merge-aosp="true" />
   <project path="external/lucide-icons" name="android_external_lucide-icons" remote="XOS" upstream="https://github.com/lucide-icons/lucide#main" />
   <project path="external/mksh" name="android_external_mksh" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_external_mksh#lineage-24.0" />
+  <project path="external/rust/bzip2-rs" name="android_external_rust_bzip2-rs" remote="XOS" upstream="https://github.com/paolobarbolini/bzip2-rs#tag|v0.1.2" />
+  <project path="external/rust/crates/openssl" name="android_external_rust_crates_openssl" remote="XOS" merge-aosp="true" />
+  <project path="external/rust/ext4-view-rs" name="android_external_rust_ext4-view-rs" remote="XOS" upstream="https://github.com/nicholasbishop/ext4-view-rs#tag|ext4-view-v1.0.0" />
+  <project path="external/rust/lamfold" name="android_external_rust_lamfold" remote="XOS" upstream="https://github.com/lamco-admin/lamfold#tag|v0.1.5" />
+  <project path="external/rust/lzma-rust2" name="android_external_rust_lzma-rust2" remote="XOS" upstream="https://github.com/hasenbanck/lzma-rust2#tag|v0.25.0" />
+  <project path="external/rust/prost" name="android_external_rust_prost" remote="XOS" upstream="https://github.com/tokio-rs/prost#tag|v0.14.6" />
+  <project path="external/rust/sevenz-rust2" name="android_external_rust_sevenz-rust2" remote="XOS" upstream="https://github.com/hasenbanck/sevenz-rust2#tag|v0.25.0" />
   <project path="external/tremolo" name="android_external_tremolo" remote="XOS" merge-aosp="true" />
   <project path="external/wpa_supplicant_8" name="android_external_wpa_supplicant_8" remote="XOS" merge-aosp="true" />
   <project path="external/xos" name="android_external_xos" remote="XOS">
