@@ -28,6 +28,7 @@
   <remove-project path="external/google-fonts/rubik" name="platform/external/google-fonts/rubik" groups="pdk" />
   <remove-project path="external/gptfdisk" name="platform/external/gptfdisk" groups="pdk" />
   <remove-project path="external/hplip" name="platform/external/hplip" groups="pdk" />
+  <remove-project path="external/icu" name="platform/external/icu" groups="pdk" />
   <remove-project path="external/kotlinx.serialization" name="platform/external/kotlinx.serialization" groups="pdk" />
   <remove-project path="external/libcupsfilters" name="platform/external/libcupsfilters" groups="pdk" />
   <remove-project path="external/libhevc" name="platform/external/libhevc" groups="pdk" />

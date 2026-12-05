@@ -75,6 +75,7 @@
   <project path="external/gptfdisk" name="android_external_gptfdisk" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_external_gptfdisk#lineage-24.0" />
   <project path="external/hplip" name="android_external_hplip" remote="XOS" merge-aosp="true" />
   <project path="external/htop" name="android_external_htop" remote="XOS" upstream="https://github.com/LineageOS/android_external_htop#lineage-24.0" />
+  <project path="external/icu" name="android_external_icu" remote="XOS" merge-aosp="true" />
   <project path="external/json-c" name="android_external_json-c" remote="XOS" upstream="https://github.com/LineageOS/android_external_json-c#lineage-24.0" />
   <project path="external/kotlinx.serialization" name="android_external_kotlinx.serialization" remote="XOS" merge-aosp="true" />
   <project path="external/libcupsfilters" name="android_external_libcupsfilters" remote="XOS" merge-aosp="true" />
