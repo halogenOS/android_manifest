@@ -78,6 +78,7 @@
   <project path="external/icu" name="android_external_icu" remote="XOS" merge-aosp="true" />
   <project path="external/json-c" name="android_external_json-c" remote="XOS" upstream="https://github.com/LineageOS/android_external_json-c#lineage-24.0" />
   <project path="external/kotlinx.serialization" name="android_external_kotlinx.serialization" remote="XOS" merge-aosp="true" />
+  <project path="external/lavashell" name="android_external_lavashell" remote="XOS" upstream="https://github.com/xdevs23/lavashell#commit|5a251aedbe1dfaf8d46081a5fc4d2dd7efd30d1c" />
   <project path="external/libcupsfilters" name="android_external_libcupsfilters" remote="XOS" merge-aosp="true" />
   <project path="external/libhevc" name="android_external_libhevc" remote="XOS" merge-aosp="true" />
   <project path="external/libjxl" name="android_external_libjxl" remote="XOS" merge-aosp="true" />
