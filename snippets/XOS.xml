@@ -281,6 +281,7 @@
   <project path="system/sepolicy" name="android_system_sepolicy" remote="XOS" merge-aosp="true" />
   <project path="system/tools/aidl" name="android_system_tools_aidl" remote="XOS" merge-aosp="true" />
   <project path="system/update_engine" name="android_system_update_engine" remote="XOS" merge-aosp="true" />
+  <project path="system/updater" name="android_system_updater" remote="XOS" />
   <project path="system/vold" name="android_system_vold" remote="XOS" revision="XOS-17.0.2" merge-aosp="true" />
   <project path="tools/asuite" name="android_tools_asuite" remote="XOS" merge-aosp="true" />
   <project path="tools/metalava" name="android_tools_metalava" remote="XOS" merge-aosp="true" />
