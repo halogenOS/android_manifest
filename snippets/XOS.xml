@@ -213,6 +213,7 @@
   <project path="packages/apps/AppCompatConfig" name="android_packages_apps_AppCompatConfig" remote="XOS" upstream="https://github.com/GrapheneOS/platform_packages_apps_AppCompatConfig#17" />
   <project path="packages/apps/Camelot" name="android_packages_apps_Camelot" remote="XOS" upstream="https://github.com/LineageOS/android_packages_apps_Camelot#lineage-24.0" />
   <project path="packages/apps/Car/Settings" name="android_packages_apps_Car_Settings" remote="XOS" merge-aosp="true" />
+  <project path="packages/apps/CarrierConfig" name="android_packages_apps_CarrierConfig" remote="XOS" merge-aosp="true" />
   <project path="packages/apps/ClockStyles" name="android_packages_apps_ClockStyles" remote="XOS" />
   <project path="packages/apps/Contacts" name="android_packages_apps_Contacts" remote="XOS" upstream="https://github.com/LineageOS/android_packages_apps_Contacts#lineage-24.0" />
   <project path="packages/apps/ContactsPicker" name="android_packages_apps_ContactsPicker" remote="XOS" merge-aosp="true" />
