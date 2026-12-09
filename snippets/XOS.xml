@@ -89,13 +89,50 @@
   <project path="external/libppd" name="android_external_libppd" remote="XOS" merge-aosp="true" />
   <project path="external/lucide-icons" name="android_external_lucide-icons" remote="XOS" upstream="https://github.com/lucide-icons/lucide#main" />
   <project path="external/mksh" name="android_external_mksh" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_external_mksh#lineage-24.0" />
+  <project path="external/rust/accesskit" name="android_external_rust_accesskit" remote="XOS" upstream="https://github.com/AccessKit/accesskit#tag|accesskit-v0.25.1" />
+  <project path="external/rust/android-crates-io" name="android_external_rust_android-crates-io" remote="XOS" merge-aosp="true" />
+  <project path="external/rust/ash" name="android_external_rust_ash" remote="XOS" upstream="https://github.com/ash-rs/ash#tag|0.38.0" />
+  <project path="external/rust/bit-set" name="android_external_rust_bit-set" remote="XOS" upstream="https://github.com/contain-rs/bit-set#commit|2b8861d23b53d63d326d2694ddabde6e7b19fbd0" />
+  <project path="external/rust/bit-vec" name="android_external_rust_bit-vec" remote="XOS" upstream="https://github.com/contain-rs/bit-vec#commit|16d8d5ed27e9d379ae5d531ffcf7535cd02ef8f3" />
   <project path="external/rust/bzip2-rs" name="android_external_rust_bzip2-rs" remote="XOS" upstream="https://github.com/paolobarbolini/bzip2-rs#tag|v0.1.2" />
+  <project path="external/rust/codespan-0.12" name="android_external_rust_codespan-0.12" remote="XOS" upstream="https://github.com/brendanzab/codespan#tag|release/codespan-reporting-0.12.0" />
+  <project path="external/rust/core_maths" name="android_external_rust_core_maths" remote="XOS" upstream="https://github.com/robertbastian/core_maths#commit|d8ea96acac3893ad9a7e16cd7526936fbfc51021" />
   <project path="external/rust/crates/openssl" name="android_external_rust_crates_openssl" remote="XOS" merge-aosp="true" />
+  <project path="external/rust/exif-rs" name="android_external_rust_exif-rs" remote="XOS" upstream="https://github.com/kamadak/exif-rs#tag|0.6.2" />
   <project path="external/rust/ext4-view-rs" name="android_external_rust_ext4-view-rs" remote="XOS" upstream="https://github.com/nicholasbishop/ext4-view-rs#tag|ext4-view-v1.0.0" />
+  <project path="external/rust/foldhash-0.1" name="android_external_rust_foldhash-0.1" remote="XOS" upstream="https://github.com/orlp/foldhash#tag|v0.1.5" />
+  <project path="external/rust/fontations" name="android_external_rust_fontations" remote="XOS" upstream="https://github.com/googlefonts/fontations#tag|skrifa-v0.50.0" />
+  <project path="external/rust/harfrust" name="android_external_rust_harfrust" remote="XOS" upstream="https://github.com/harfbuzz/harfrust#tag|0.16.1" />
+  <project path="external/rust/hashbrown-0.15" name="android_external_rust_hashbrown-0.15" remote="XOS" upstream="https://github.com/rust-lang/hashbrown#tag|v0.15.5" />
+  <project path="external/rust/hexf" name="android_external_rust_hexf" remote="XOS" upstream="https://github.com/lifthrasiir/hexf#tag|0.2.1" />
+  <project path="external/rust/icu4x" name="android_external_rust_icu4x" remote="XOS" upstream="https://github.com/unicode-org/icu4x#tag|icu@2.3.1" />
+  <project path="external/rust/image-png" name="android_external_rust_image-png" remote="XOS" upstream="https://github.com/image-rs/image-png#commit|2a3f980245e3ae38b82ade96533e7b450e8477bb" />
+  <project path="external/rust/inventory" name="android_external_rust_inventory" remote="XOS" upstream="https://github.com/dtolnay/inventory#tag|0.3.25" />
+  <project path="external/rust/jni-rs" name="android_external_rust_jni-rs" remote="XOS" upstream="https://github.com/jni-rs/jni-rs#tag|v0.22.4" />
+  <project path="external/rust/jni-sys" name="android_external_rust_jni-sys" remote="XOS" upstream="https://github.com/jni-rs/jni-sys#tag|v0.4.1" />
   <project path="external/rust/lamfold" name="android_external_rust_lamfold" remote="XOS" upstream="https://github.com/lamco-admin/lamfold#tag|v0.1.5" />
   <project path="external/rust/lzma-rust2" name="android_external_rust_lzma-rust2" remote="XOS" upstream="https://github.com/hasenbanck/lzma-rust2#tag|v0.25.0" />
+  <project path="external/rust/miniz_oxide-0.8" name="android_external_rust_miniz_oxide-0.8" remote="XOS" upstream="https://github.com/Frommi/miniz_oxide#tag|0.8.9" />
+  <project path="external/rust/moxcms" name="android_external_rust_moxcms" remote="XOS" upstream="https://github.com/awxkee/moxcms#tag|0.8.1" />
+  <project path="external/rust/mutate_once-rs" name="android_external_rust_mutate_once-rs" remote="XOS" upstream="https://github.com/kamadak/mutate_once-rs#tag|0.1.2" />
+  <project path="external/rust/ndk" name="android_external_rust_ndk" remote="XOS" upstream="https://github.com/rust-mobile/ndk#tag|ndk-0.9.0" />
+  <project path="external/rust/num-rational" name="android_external_rust_num-rational" remote="XOS" upstream="https://github.com/rust-num/num-rational#tag|num-rational-0.4.2" />
   <project path="external/rust/prost" name="android_external_rust_prost" remote="XOS" upstream="https://github.com/tokio-rs/prost#tag|v0.14.6" />
+  <project path="external/rust/pxfm" name="android_external_rust_pxfm" remote="XOS" upstream="https://github.com/awxkee/pxfm#tag|0.1.30" />
+  <project path="external/rust/raw-window-handle" name="android_external_rust_raw-window-handle" remote="XOS" upstream="https://github.com/rust-windowing/raw-window-handle#tag|v0.6.2" />
+  <project path="external/rust/roxmltree" name="android_external_rust_roxmltree" remote="XOS" upstream="https://github.com/RazrFalcon/roxmltree#tag|v0.21.1" />
+  <project path="external/rust/rspirv" name="android_external_rust_rspirv" remote="XOS" upstream="https://github.com/gfx-rs/rspirv#tag|rspirv-0.13.0" />
+  <project path="external/rust/rspirv-spirv-0.3" name="android_external_rust_rspirv-spirv-0.3" remote="XOS" upstream="https://github.com/gfx-rs/rspirv#tag|spirv-0.3.0" />
+  <project path="external/rust/rustc-hash-1" name="android_external_rust_rustc-hash-1" remote="XOS" upstream="https://github.com/rust-lang/rustc-hash#commit|fbcc67902418573430946cceb308cbe001806c88" />
   <project path="external/rust/sevenz-rust2" name="android_external_rust_sevenz-rust2" remote="XOS" upstream="https://github.com/hasenbanck/sevenz-rust2#tag|v0.25.0" />
+  <project path="external/rust/simd_cesu8" name="android_external_rust_simd_cesu8" remote="XOS" upstream="https://github.com/seancroach/simd_cesu8#tag|v1.2.0" />
+  <project path="external/rust/simdutf8" name="android_external_rust_simdutf8" remote="XOS" upstream="https://github.com/rusticstuff/simdutf8#tag|v0.1.5" />
+  <project path="external/rust/syn-3" name="android_external_rust_syn-3" remote="XOS" upstream="https://github.com/dtolnay/syn#tag|3.0.6" />
+  <project path="external/rust/synstructure-0.14" name="android_external_rust_synstructure-0.14" remote="XOS" upstream="https://github.com/mystor/synstructure#commit|30cfafe36e42405e717a8e55da042a2835a698d7" />
+  <project path="external/rust/thiserror-1" name="android_external_rust_thiserror-1" remote="XOS" upstream="https://github.com/dtolnay/thiserror#tag|1.0.69" />
+  <project path="external/rust/wgpu" name="android_external_rust_wgpu" remote="XOS" upstream="https://github.com/gfx-rs/wgpu#tag|naga-v26.0.0" />
+  <project path="external/rust/zune-image" name="android_external_rust_zune-image" remote="XOS" upstream="https://github.com/etemesi254/zune-image#commit|b6b1db81f10df4dbe22b427fb65aaa6b2b8b6b22" />
+  <project path="external/rust/zune-image-zune-core" name="android_external_rust_zune-image-zune-core" remote="XOS" upstream="https://github.com/etemesi254/zune-image#commit|e9eb00020a0d91a8cb1a2c009d79303abfa5de7d" />
   <project path="external/tremolo" name="android_external_tremolo" remote="XOS" merge-aosp="true" />
   <project path="external/wpa_supplicant_8" name="android_external_wpa_supplicant_8" remote="XOS" merge-aosp="true" />
   <project path="external/xos" name="android_external_xos" remote="XOS">
