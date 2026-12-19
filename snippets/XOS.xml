@@ -307,6 +307,8 @@
   <project path="packages/services/Telephony" name="android_packages_services_Telephony" remote="XOS" merge-aosp="true" />
   <project path="platform_testing" name="android_platform_testing" remote="XOS" merge-aosp="true" />
   <project path="prebuilts/build-tools" name="android_prebuilts_build-tools" remote="XOS" merge-aosp="true" clone-depth="1" />
+  <project path="prebuilts/rust-toolchain/linux-musl-x86" name="android_prebuilts_rust-toolchain_linux-musl-x86" remote="XOS" upstream="https://android.googlesource.com/platform/prebuilts/rust-toolchain/linux-musl-x86#mirror-goog-main-prebuilts" clone-depth="1" />
+  <project path="prebuilts/rust-toolchain/linux-x86" name="android_prebuilts_rust-toolchain_linux-x86" remote="XOS" upstream="https://android.googlesource.com/platform/prebuilts/rust-toolchain/linux-x86#mirror-goog-main-prebuilts" clone-depth="1" />
   <project path="prebuilts/siso" name="android_prebuilts_siso" remote="XOS" merge-aosp="true" clone-depth="1" />
   <project path="prebuilts/tools-lineage" name="android_prebuilts_tools-lineage" remote="XOS" upstream="https://github.com/LineageOS/android_prebuilts_tools-lineage#lineage-24.0" clone-depth="1" />
   <project path="product/custom" name="android_product_custom" remote="XOS" />
