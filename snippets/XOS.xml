@@ -281,9 +281,11 @@
   <project path="packages/inputmethods/LatinIME" name="android_packages_inputmethods_LatinIME" remote="XOS" merge-aosp="true" />
   <project path="packages/modules/AppSearch" name="android_packages_modules_AppSearch" remote="XOS" merge-aosp="true" />
   <project path="packages/modules/Bluetooth" name="android_packages_modules_Bluetooth" remote="XOS" merge-aosp="true" />
+  <project path="packages/modules/CellBroadcastService" name="android_packages_modules_CellBroadcastService" remote="XOS" merge-aosp="true" />
   <project path="packages/modules/ConfigInfrastructure" name="android_packages_modules_ConfigInfrastructure" remote="XOS" merge-aosp="true" />
   <project path="packages/modules/Connectivity" name="android_packages_modules_Connectivity" remote="XOS" merge-aosp="true" />
   <project path="packages/modules/IntentResolver" name="android_packages_modules_IntentResolver" remote="XOS" merge-aosp="true" />
+  <project path="packages/modules/Media" name="android_packages_modules_Media" remote="XOS" merge-aosp="true" />
   <project path="packages/modules/NeuralNetworks" name="android_packages_modules_NeuralNetworks" remote="XOS" merge-aosp="true" />
   <project path="packages/modules/Nfc" name="android_packages_modules_Nfc" remote="XOS" merge-aosp="true" />
   <project path="packages/modules/Permission" name="android_packages_modules_Permission" remote="XOS" merge-aosp="true" />
@@ -317,6 +319,7 @@
   <project path="system/chre" name="android_system_chre" remote="XOS" merge-aosp="true" />
   <project path="system/core" name="android_system_core" remote="XOS" merge-aosp="true" />
   <project path="system/fs/fs_mgr" name="android_system_fs_fs_mgr" remote="XOS" merge-aosp="true" />
+  <project path="system/gsid" name="android_system_gsid" remote="XOS" merge-aosp="true" />
   <project path="system/libfmq" name="android_system_libfmq" remote="XOS" merge-aosp="true" />
   <project path="system/libufdt" name="android_system_libufdt" remote="XOS" merge-aosp="true" />
   <project path="system/memory/libion" name="android_system_memory_libion" remote="XOS" merge-aosp="true" upstream="https://github.com/LineageOS/android_system_memory_libion#lineage-24.0" />

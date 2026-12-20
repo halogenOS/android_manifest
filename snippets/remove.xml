@@ -77,9 +77,11 @@
   <remove-project path="packages/inputmethods/LatinIME" name="platform/packages/inputmethods/LatinIME" groups="pdk-fs" />
   <remove-project path="packages/modules/AppSearch" name="platform/packages/modules/AppSearch" groups="pdk" />
   <remove-project path="packages/modules/Bluetooth" name="platform/packages/modules/Bluetooth" groups="pdk" />
+  <remove-project path="packages/modules/CellBroadcastService" name="platform/packages/modules/CellBroadcastService" groups="pdk" />
   <remove-project path="packages/modules/ConfigInfrastructure" name="platform/packages/modules/ConfigInfrastructure" groups="pdk-cw-fs,pdk-fs" />
   <remove-project path="packages/modules/Connectivity" name="platform/packages/modules/Connectivity" groups="pdk-cw-fs,pdk-fs" />
   <remove-project path="packages/modules/IntentResolver" name="platform/packages/modules/IntentResolver" groups="pdk,sysui-studio" />
+  <remove-project path="packages/modules/Media" name="platform/packages/modules/Media" groups="pdk" />
   <remove-project path="packages/modules/NeuralNetworks" name="platform/packages/modules/NeuralNetworks" groups="pdk-cw-fs,pdk-fs" />
   <remove-project path="packages/modules/Nfc" name="platform/packages/modules/Nfc" groups="pdk-cw-fs,pdk-fs" />
   <remove-project path="packages/modules/Permission" name="platform/packages/modules/Permission" groups="pdk-cw-fs,pdk-fs" />
@@ -106,6 +108,7 @@
   <remove-project path="system/chre" name="platform/system/chre" groups="pdk" />
   <remove-project path="system/core" name="platform/system/core" groups="pdk" />
   <remove-project path="system/fs/fs_mgr" name="platform/system/fs/fs_mgr" groups="pdk" />
+  <remove-project path="system/gsid" name="platform/system/gsid" groups="pdk" />
   <remove-project path="system/libfmq" name="platform/system/libfmq" groups="pdk" />
   <remove-project path="system/libufdt" name="platform/system/libufdt" groups="pdk" />
   <remove-project path="system/memory/libion" name="platform/system/memory/libion" groups="pdk" />
